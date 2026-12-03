@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, PhoneCall, MessageCircle, Mail, ExternalLink, Globe, Instagram, Facebook, ShieldCheck, Clock, Navigation, ShieldAlert, Youtube } from 'lucide-react';
+import { MapPin, PhoneCall, MessageCircle, Mail, ExternalLink, Globe, Instagram, Facebook, ShieldCheck, Navigation, ShieldAlert, Youtube, Star } from 'lucide-react';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
 
@@ -256,9 +256,27 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({ lang }) 
                   </div>
                   <div className="overflow-hidden">
                     <div className="text-xs font-bold text-white group-hover:text-orange-400 truncate">
-                      Google Business
+                      Google Business Profile
                     </div>
-                    <div className="text-[10px] text-slate-400">Official Profile & Ratings</div>
+                    <div className="text-[10px] text-slate-400">Location & Hours</div>
+                  </div>
+                </a>
+
+                {/* Google Business Reviews */}
+                <a
+                  href={BUSINESS_INFO.socials.googleReviews}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 p-2.5 rounded-lg bg-amber-950/50 hover:bg-amber-900/60 border border-amber-500/40 transition-colors group"
+                >
+                  <div className="p-1.5 rounded-md bg-amber-500 text-slate-950">
+                    <Star className="w-3.5 h-3.5 fill-slate-950" />
+                  </div>
+                  <div className="overflow-hidden">
+                    <div className="text-xs font-bold text-amber-200 group-hover:text-amber-100 truncate">
+                      {lang === 'kn' ? 'Google ರಿವ್ಯೂಸ್ (Reviews)' : 'Google Reviews & Feedback'}
+                    </div>
+                    <div className="text-[10px] text-amber-300/80">Read & Post Verified Review</div>
                   </div>
                 </a>
 

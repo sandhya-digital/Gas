@@ -147,8 +147,8 @@ const INITIAL_ORDERS: OrderRecord[] = [
     businessName: 'Hotel Udupi Grand',
     phone: '7676398782',
     area: 'Nelamangala Town (562123)',
-    cylinderBrand: 'Bharat Gas',
-    cylinderType: '19kg Commercial VOT',
+    cylinderBrand: 'Go Gas',
+    cylinderType: '19.2kg Commercial VOT',
     quantity: 3,
     totalAmount: 5700,
     amountPaid: 0,
@@ -157,7 +157,7 @@ const INITIAL_ORDERS: OrderRecord[] = [
     emptyCylindersPending: 3,
     status: 'placed',
     orderedAt: '2026-09-03T08:15:00.000Z',
-    notes: 'Urgent 1-Click reorder from Customer Portal',
+    notes: 'Priority online order dispatch',
     isOneClick: true
   }
 ];
@@ -436,7 +436,7 @@ class PortalStore {
     const customer = this.state.customers.find((c) => c.id === customerId);
     if (!customer) throw new Error('Customer not found');
 
-    const approxPrice = details.cylinderBrand.includes('47.5') ? 4750 : 1920;
+    const approxPrice = details.cylinderBrand.includes('33') ? 3300 : 1920;
     const totalAmount = approxPrice * details.quantity;
     const orderId = `ord-${Date.now()}`;
     const orderNumber = `SE-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`;

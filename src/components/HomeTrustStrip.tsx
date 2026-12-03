@@ -1,17 +1,14 @@
 import React from 'react';
-import { ShieldCheck, Truck, Scale, Award, ArrowUpRight, Lock, PhoneCall } from 'lucide-react';
+import { ShieldCheck, Truck, Scale, Award, ArrowUpRight } from 'lucide-react';
 import { Language } from '../types';
-import { BUSINESS_INFO } from '../data/content';
 
 interface HomeTrustStripProps {
   lang: Language;
-  onOpenCustomerPortal: () => void;
   onSelectSection: (sectionId: 'brands' | 'services' | 'customers' | 'calculator' | 'accessories' | 'contact') => void;
 }
 
 export const HomeTrustStrip: React.FC<HomeTrustStripProps> = ({
   lang,
-  onOpenCustomerPortal,
   onSelectSection
 }) => {
   const pillars = [
@@ -39,19 +36,19 @@ export const HomeTrustStrip: React.FC<HomeTrustStripProps> = ({
       icon: ShieldCheck,
       titleKn: '2010 ರಿಂದ ವಿಶ್ವಾಸಾರ್ಹ ಸೇವೆ',
       titleEn: 'Trusted Since 2010',
-      descKn: '16+ ವರ್ಷಗಳ ಅನುಭವ, ಅಧಿಕೃತ ಸಿಲಿಂಡರ್ ಸೀಲ್ ಮತ್ತು ನಿಷ್ಠಾವಂತ ವಾಣಿಜ್ಯ ಸೇವೆ.',
-      descEn: '16+ years experience, tamper-proof seals & dedicated business LPG service.',
-      badgeKn: '16+ ವರ್ಷಗಳ ವಿಶ್ವಾಸ',
+      descKn: 'ಅಧಿಕೃತ ಸಿಲಿಂಡರ್ ಸೀಲ್ ಮತ್ತು ನಿಷ್ಠಾವಂತ ವಾಣಿಜ್ಯ ಗ್ಯಾಸ್ ಸೇವೆ.',
+      descEn: 'Serving commercial kitchens since 2010 with tamper-proof seals.',
+      badgeKn: 'Since 2010',
       badgeEn: 'Since 2010',
       actionSection: 'services' as const
     },
     {
       icon: Award,
-      titleKn: 'ಜಿಎಸ್‌ಟಿ ಇನ್‌ವಾಯ್ಸ್ & ಲೆಡ್ಜರ್',
+      titleKn: 'ಅಧಿಕೃತ GST ಇನ್‌ವಾಯ್ಸ್',
       titleEn: 'Official GST Invoicing',
-      descKn: 'ಅಧಿಕೃತ ಬಿಲ್ ಮತ್ತು ಗ್ರಾಹಕರ ಪಾಸ್‌ಬುಕ್ ಲೆಡ್ಜರ್ ಸೌಲಭ್ಯ.',
-      descEn: '100% transparent GST bills & digital monthly passbook ledger.',
-      badgeKn: 'GSTIN ನೋಂದಾಯಿತ',
+      descKn: 'ಪ್ರತಿ ವಾಣಿಜ್ಯ ಪೂರೈಕೆಗೆ 100% ಪಾರದರ್ಶಕ GST ಬಿಲ್ ಸೌಲಭ್ಯ.',
+      descEn: '100% transparent GST tax invoices on every commercial order.',
+      badgeKn: 'GSTIN Verified',
       badgeEn: 'GSTIN Verified',
       actionSection: 'calculator' as const
     }
@@ -67,11 +64,7 @@ export const HomeTrustStrip: React.FC<HomeTrustStripProps> = ({
               <button
                 key={idx}
                 type="button"
-                onClick={() => {
-                  onSelectSection(pillar.actionSection);
-                  const el = document.getElementById('home-sections-hub');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
+                onClick={() => onSelectSection(pillar.actionSection)}
                 className="group text-left p-4 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 hover:border-orange-500/60 transition-all duration-200 cursor-pointer flex flex-col justify-between"
               >
                 <div>
@@ -94,7 +87,7 @@ export const HomeTrustStrip: React.FC<HomeTrustStripProps> = ({
                 </div>
 
                 <div className="pt-3 mt-3 border-t border-slate-700/50 flex items-center justify-between text-[10px] font-bold text-slate-400 group-hover:text-orange-300">
-                  <span>{lang === 'kn' ? 'ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ' : 'View Section'}</span>
+                  <span>{lang === 'kn' ? 'ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ' : 'Explore Details'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </div>
               </button>

@@ -59,7 +59,7 @@ app.get([
     res.setHeader("Cache-Control", "no-cache");
     return res.sendFile(filePath);
   }
-  return res.redirect("https://www.appsheet.com/start/789fbccb-644c-4975-a5ab-c345a8a4b5ac");
+  return res.redirect("/562123/#/booking");
 });
 
 // API routes FIRST
@@ -99,6 +99,89 @@ app.get("/api/auth/email-service", (req, res) => {
     emailJsConfigured: !!(process.env.EMAILJS_SERVICE_ID && process.env.EMAILJS_PUBLIC_KEY),
     activePendingCodes: serverOtpCache.size
   });
+});
+
+// Send New Order Notification Alert to Sandhya Enterprises Owners
+app.post(["/api/orders/notify", "/562123/api/orders/notify"], async (req, res) => {
+  try {
+    const {
+      orderNumber = "SE-NEW",
+      businessName = "Commercial Customer",
+      contactPerson = "Buyer",
+      phone = "Not provided",
+      brand = "Commercial LPG",
+      quantity = 1,
+      deliveryArea = "Nelamangala",
+      totalAmount = 0,
+      paymentStatus = "pending",
+      notes = ""
+    } = req.body || {};
+
+    const recipients = [OFFICIAL_EMAIL_SENDER, EMERGENCY_ADMIN_EMAIL, OFFICIAL_YAHOO_EMAIL];
+    const subject = `[NEW GAS ORDER #${orderNumber}] ${quantity}x ${brand} - ${businessName}`;
+    const summaryText = `New Order #${orderNumber}: ${quantity}x ${brand} | Business: ${businessName} (${contactPerson}) | Phone: ${phone} | Area: ${deliveryArea} | Est: Rs.${totalAmount} | Payment: ${paymentStatus} | Notes: ${notes}`;
+
+    console.log(`[NEW ORDER ALERT] ================================================`);
+    console.log(summaryText);
+    console.log(`==================================================================`);
+
+    let dispatched = false;
+
+    if (process.env.RESEND_API_KEY) {
+      try {
+        const resendRes = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            from: "Sandhya Enterprises Orders <onboarding@resend.dev>",
+            to: [OFFICIAL_EMAIL_SENDER, EMERGENCY_ADMIN_EMAIL],
+            subject,
+            html: `
+              <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
+                <h2 style="color: #ea580c; margin: 0 0 8px 0;">New Commercial LPG Order Received</h2>
+                <p style="color: #334155; font-size: 14px; margin: 0 0 16px 0;">Order ID: <strong>${orderNumber}</strong></p>
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                  <tr><td style="padding: 6px 0; color: #64748b;">Business / Customer:</td><td style="padding: 6px 0; font-weight: bold;">${businessName} (${contactPerson})</td></tr>
+                  <tr><td style="padding: 6px 0; color: #64748b;">Phone:</td><td style="padding: 6px 0; font-weight: bold;">+91 ${phone}</td></tr>
+                  <tr><td style="padding: 6px 0; color: #64748b;">Product & Qty:</td><td style="padding: 6px 0; font-weight: bold;">${quantity} x ${brand}</td></tr>
+                  <tr><td style="padding: 6px 0; color: #64748b;">Delivery Area:</td><td style="padding: 6px 0; font-weight: bold;">${deliveryArea}</td></tr>
+                  <tr><td style="padding: 6px 0; color: #64748b;">Reference Total:</td><td style="padding: 6px 0; font-weight: bold;">Rs. ${totalAmount} (${paymentStatus})</td></tr>
+                  <tr><td style="padding: 6px 0; color: #64748b;">Notes:</td><td style="padding: 6px 0;">${notes || "-"}</td></tr>
+                </table>
+              </div>
+            `
+          })
+        });
+        if (resendRes.ok) dispatched = true;
+      } catch (e: any) {
+        console.warn("[Order Notify Resend Warning]:", e?.message || e);
+      }
+    }
+
+    if (!dispatched) {
+      const emailJsResult = await sendFreeEmail(
+        EMERGENCY_ADMIN_EMAIL,
+        subject,
+        `${orderNumber} (${quantity}x ${brand} | Ph: ${phone})`,
+        summaryText
+      );
+      if (emailJsResult.dispatched) dispatched = true;
+    }
+
+    return res.json({
+      success: true,
+      dispatched,
+      orderNumber,
+      recipients,
+      timestamp: new Date().toISOString()
+    });
+  } catch (err: any) {
+    console.error("[Order Notify Error]:", err);
+    return res.status(500).json({ error: err?.message || "Notification failed" });
+  }
 });
 
 // Helper for 100% free transactional email dispatch (Resend / EmailJS / RFC Logger)

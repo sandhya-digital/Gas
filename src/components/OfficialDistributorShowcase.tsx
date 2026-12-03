@@ -6,12 +6,9 @@ import {
   UserCheck,
   TrendingUp,
   Truck,
-  PhoneCall,
   Send,
   CheckCircle2,
-  Lock,
-  ArrowRight,
-  Shield
+  MessageCircle
 } from 'lucide-react';
 import { Language } from '../types';
 import { OFFICIAL_DISTRIBUTOR_BENEFITS, BUSINESS_INFO } from '../data/content';
@@ -19,12 +16,11 @@ import { portalStore } from '../data/portalStore';
 
 interface OfficialDistributorShowcaseProps {
   lang: Language;
-  onOpenDistributorDesk: () => void;
+  onOpenDistributorDesk?: () => void;
 }
 
 export const OfficialDistributorShowcase: React.FC<OfficialDistributorShowcaseProps> = ({
-  lang,
-  onOpenDistributorDesk
+  lang
 }) => {
   const content = OFFICIAL_DISTRIBUTOR_BENEFITS[lang];
 
@@ -63,13 +59,11 @@ export const OfficialDistributorShowcase: React.FC<OfficialDistributorShowcasePr
         ? `ಧನ್ಯವಾದಗಳು ${applicantName}! ನಿಮ್ಮ ಅರ್ಜಿಯನ್ನು ದಾಖಲಿಸಲಾಗಿದೆ. ನಮ್ಮ ಅಧಿಕೃತ ತಂಡವು ${BUSINESS_INFO.phoneOtherEnquiry} ಮೂಲಕ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲಿದೆ.`
         : `Thank you ${applicantName}! Your partnership application is recorded. Sandhya Onboarding team will call you shortly.`
     );
-
-    // Also trigger WhatsApp message for direct instant outreach
-    const waText = encodeURIComponent(
-      `Hello Sandhya Enterprises, I am applying to become an Official Distributor / Delivery Partner.\nName: ${applicantName}\nPhone: ${applicantPhone}\nArea: ${applicantArea}\nWork Model: ${applicantWorkType}\nVehicle: ${applicantVehicle}\nPlease approve my onboarding.`
-    );
-    window.open(`https://wa.me/91${BUSINESS_INFO.phoneWhatsApp}?text=${waText}`, '_blank');
   };
+
+  const waPartnerUrl = `https://wa.me/91${BUSINESS_INFO.phoneWhatsApp}?text=${encodeURIComponent(
+    `Hello Sandhya Enterprises, I am applying to become an Official Commercial Delivery Partner.\nName: ${applicantName}\nPhone: ${applicantPhone}\nArea: ${applicantArea}\nWork Model: ${applicantWorkType}\nVehicle: ${applicantVehicle}`
+  )}`;
 
   return (
     <section id="distributor-benefits" className="py-12 sm:py-16 bg-slate-900 text-white relative border-b border-slate-800">
@@ -126,32 +120,6 @@ export const OfficialDistributorShowcase: React.FC<OfficialDistributorShowcasePr
             );
           })}
 
-          {/* Quick Staff Desk Portal Card */}
-          <div className="p-5 rounded-2xl border border-slate-800 bg-slate-950 flex flex-col justify-between">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-orange-400">
-                <Lock className="w-4 h-4" />
-                <span className="text-[10px] font-black uppercase tracking-wider">
-                  {lang === 'kn' ? 'ಖಾಸಗಿ ಸಿಬ್ಬಂದಿ ಡೆಸ್ಕ್' : 'Staff Private Access'}
-                </span>
-              </div>
-              <h3 className="text-base sm:text-lg font-black text-white">
-                {lang === 'kn' ? 'ವಿತರಕರ ಕಾರ್ಯಾಚರಣೆ ಡೆಸ್ಕ್' : 'Authorized Dispatch Desk'}
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {lang === 'kn'
-                  ? 'ಹಾಲಿ ಡೆಲಿವರಿ ಸಿಬ್ಬಂದಿಗಾಗಿ ಲೈವ್ ಆರ್ಡರ್ ಲಿಸ್ಟ್, ಪಾವತಿ ಸಂಗ್ರಹ (Cash/Online), ಮತ್ತು ಖಾಲಿ ಸಿಲಿಂಡರ್ (MT) ಮರಳಿಸುವಿಕೆ.'
-                  : 'For authorized personnel to update live delivery status, collect cash/online payments, and record MT empty returns.'}
-              </p>
-            </div>
-            <button
-              onClick={onOpenDistributorDesk}
-              className="mt-4 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all"
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span>{lang === 'kn' ? 'ವಿತರಕರ ಡೆಸ್ಕ್ ಪ್ರವೇಶಿಸಿ' : 'Open Distributor Desk'}</span>
-            </button>
-          </div>
         </div>
 
         {/* Official Interactive Partner Application / Onboarding Form */}
@@ -169,7 +137,7 @@ export const OfficialDistributorShowcase: React.FC<OfficialDistributorShowcasePr
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 {lang === 'kn'
                   ? 'ನೆಲಮಂಗಲ, ತುಮಕೂರು ರಸ್ತೆ, ಸಿರಾ ಮತ್ತು ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ ಭಾಗದ ಹೋಟೆಲ್‌ಗಳು ಮತ್ತು ಕೈಗಾರಿಕೆಗಳಿಗೆ ಸಿಲಿಂಡರ್ ಸರಬರಾಜು ಮಾಡಿ ಉತ್ತಮ ಕಮಿಷನ್ ಗಳಿಸಿ. ಯಾವುದೇ ಸಂಕೀರ್ಣ ನಿಯಮಗಳಿಲ್ಲ.'
-                  : 'Earn top per-cylinder commissions delivering Bharat Gas, GoGas & Power Gas to commercial establishments across highway corridors. Transparent weekly/monthly settlement.'}
+                  : 'Earn top per-cylinder commissions delivering Go Gas, Power Gas & Bharat Gas to commercial establishments across highway corridors. Transparent weekly/monthly settlement.'}
               </p>
 
               <div className="space-y-2 pt-2 border-t border-slate-800 text-xs text-slate-300">
@@ -201,12 +169,24 @@ export const OfficialDistributorShowcase: React.FC<OfficialDistributorShowcasePr
                   <p className="text-xs text-slate-300 max-w-md mx-auto leading-relaxed">
                     {submissionMessage}
                   </p>
-                  <button
-                    onClick={() => setIsSubmitted(false)}
-                    className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200"
-                  >
-                    {lang === 'kn' ? 'ಇನ್ನೊಂದು ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' : 'Submit Another Application'}
-                  </button>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <a
+                      href={waPartnerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white inline-flex items-center gap-1.5"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>{lang === 'kn' ? 'WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ' : 'Send via WhatsApp'}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setIsSubmitted(false)}
+                      className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer"
+                    >
+                      {lang === 'kn' ? 'ಇನ್ನೊಂದು ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' : 'Submit Another Application'}
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handlePartnerSubmit} className="space-y-4">

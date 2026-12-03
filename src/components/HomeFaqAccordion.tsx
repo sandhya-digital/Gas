@@ -33,8 +33,8 @@ export const HomeFaqAccordion: React.FC<HomeFaqAccordionProps> = ({ lang }) => {
       icon: AlertTriangle,
       qKn: 'ಗ್ಯಾಸ್ ಸೋರಿಕೆ ಅಥವಾ ತೂಕದ ವ್ಯತ್ಯಾಸ ಕಂಡುಬಂದರೆ ಏನು ಮಾಡಬೇಕು?',
       qEn: 'What should we do in case of gas leak or cylinder tare weight doubt?',
-      aKn: 'ಡೆಲಿವರಿ ಸಮಯದಲ್ಲಿ ಸಿಬ್ಬಂದಿಯ ಡಿಜಿಟಲ್ ಸ್ಕೇಲ್‌ನಲ್ಲಿ ತೂಕವನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಬಹುದು. ಗ್ಯಾಸ್ ಸೋರಿಕೆಯ ಸಂದರ್ಭದಲ್ಲಿ ಕೂಡಲೇ ರೆಗ್ಯುಲೇಟರ್ ಆಫ್ ಮಾಡಿ, ಕಿಟಕಿಗಳನ್ನು ತೆರೆದು ನಮ್ಮ 24/7 ತುರ್ತು ಸಹಾಯವಾಣಿ +91 8073407706 ಗೆ ಕರೆ ಮಾಡಿ.',
-      aEn: 'You can verify tare and net weight on our calibrated digital scale upon delivery. In case of any smell, turn off the cylinder valve immediately, ventilate the area, and call our 24/7 emergency response desk at +91 8073407706.'
+      aKn: 'ಡೆಲಿವರಿ ಸಮಯದಲ್ಲಿ ಸಿಬ್ಬಂದಿಯ ಡಿಜಿಟಲ್ ಸ್ಕೇಲ್‌ನಲ್ಲಿ ತೂಕವನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಬಹುದು. ಗ್ಯಾಸ್ ಸೋರಿಕೆಯ ಸಂದರ್ಭದಲ್ಲಿ ಕೂಡಲೇ ರೆಗ್ಯುಲೇಟರ್ ಆಫ್ ಮಾಡಿ, ಕಿಟಕಿಗಳನ್ನು ತೆರೆದು ನಮ್ಮ 24/7 ತುರ್ತು ಸಹಾಯವಾಣಿ +91 8152889500 ಗೆ ಕರೆ ಮಾಡಿ.',
+      aEn: 'You can verify tare and net weight on our calibrated digital scale upon delivery. In case of any smell, turn off the cylinder valve immediately, ventilate the area, and call our 24/7 emergency response desk at +91 8152889500.'
     }
   ];
 

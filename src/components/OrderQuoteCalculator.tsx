@@ -8,11 +8,11 @@ interface OrderQuoteCalculatorProps {
 }
 
 export const OrderQuoteCalculator: React.FC<OrderQuoteCalculatorProps> = ({ lang }) => {
-  const [businessType, setBusinessType] = useState('Hotel / Restaurant');
-  const [brand, setBrand] = useState('Bharat Gas');
-  const [cylinderType, setCylinderType] = useState('19kg Commercial');
+  const [businessType, setBusinessType] = useState('Hotel / Restaurant / Cafe');
+  const [brand, setBrand] = useState('Go Gas');
+  const [cylinderType, setCylinderType] = useState('19.2kg Commercial');
   const [quantity, setQuantity] = useState(4);
-  const [location, setLocation] = useState('Nelamangala Town');
+  const [location, setLocation] = useState('Nelamangala Town (Daily Delivery - 562123)');
   const [needPipeline, setNeedPipeline] = useState(false);
   const [needStoveAccessories, setNeedStoveAccessories] = useState(false);
   const [customerName, setCustomerName] = useState('');

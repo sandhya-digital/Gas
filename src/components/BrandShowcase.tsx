@@ -1,22 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import {
   Flame,
   Check,
   MessageCircle,
-  PhoneCall,
-  ArrowRight,
-  Shield,
-  Zap,
   Sparkles,
-  AlertTriangle,
-  Award,
   CheckCircle2,
-  ChevronRight,
-  Truck
+  ChevronRight
 } from 'lucide-react';
 import { Language, GasBrand } from '../types';
-import { CYLINDER_PRODUCTS, BUSINESS_INFO, AVAILABLE_CYLINDERS, CYLINDER_AVAILABILITY_NOTE } from '../data/content';
+import { CYLINDER_PRODUCTS, BUSINESS_INFO, CYLINDER_AVAILABILITY_NOTE } from '../data/content';
 
 interface BrandShowcaseProps {
   lang: Language;
@@ -167,13 +161,17 @@ export const BrandShowcase: React.FC<BrandShowcaseProps> = ({
 
         {/* Product Cards Grid: Ordered Go Gas first, Power Gas second, Bharat Gas third */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProducts.map((product) => {
+          {filteredProducts.map((product, idx) => {
             const isGoGas = product.brandKey === 'gogas';
             const isPowerGas = product.brandKey === 'powergas';
 
             return (
-              <div
+              <motion.div
                 key={product.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
                 className={`rounded-2xl border transition-all flex flex-col justify-between overflow-hidden group shadow-lg ${
                   isGoGas
                     ? 'bg-gradient-to-b from-slate-900 to-emerald-950/40 border-emerald-500/60 hover:border-emerald-400 ring-1 ring-emerald-500/20'
@@ -307,7 +305,7 @@ export const BrandShowcase: React.FC<BrandShowcaseProps> = ({
                     </a>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -7,7 +7,8 @@ import {
   ShieldCheck,
   Truck,
   MessageCircle,
-  ShieldAlert
+  ShieldAlert,
+  Star
 } from 'lucide-react';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
@@ -96,7 +97,7 @@ export const GoogleMapsLocator: React.FC<GoogleMapsLocatorProps> = ({ lang }) =>
           {/* Quick Verified Status Pill */}
           <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-xs">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
               <span className="font-black text-slate-900">
                 {lang === 'kn' ? 'ಶರಾಪುರಪಾಳ್ಯ, ನೆಲಮಂಗಲ' : 'Sharapurapalya, Nelamangala'}
               </span>
@@ -136,15 +137,24 @@ export const GoogleMapsLocator: React.FC<GoogleMapsLocatorProps> = ({ lang }) =>
                     ? 'ಶರಾಪುರಪಾಳ್ಯ, ನೆಲಮಂಗಲ - 562123. ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ಮೂಲಕ ನೇರ ದಾರಿ ಪಡೆಯಿರಿ.'
                     : 'Sharapurapalya, Nelamangala - 562123. Direct route via Google Maps.'}
                 </p>
-                <div className="mt-2 flex items-center gap-2">
+                <div className="mt-2 flex flex-wrap items-center gap-2">
                   <a
-                    href={AGENCY_LOCATION.mapsUrl}
+                    href={BUSINESS_INFO.socials.google}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-[11px] font-black uppercase tracking-wider transition-colors shadow-xs"
                   >
                     <Navigation className="w-3 h-3" />
-                    <span>{lang === 'kn' ? 'ಮಾರ್ಗ ಪಡೆಯಿರಿ (Directions)' : 'Get Directions'}</span>
+                    <span>{lang === 'kn' ? 'Google ಬಿಸಿನೆಸ್' : 'Google Business'}</span>
+                  </a>
+                  <a
+                    href={BUSINESS_INFO.socials.googleReviews}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-black uppercase tracking-wider transition-colors shadow-xs"
+                  >
+                    <Star className="w-3 h-3 fill-slate-950" />
+                    <span>{lang === 'kn' ? 'Google ರಿವ್ಯೂಸ್' : 'Reviews'}</span>
                   </a>
                 </div>
               </div>

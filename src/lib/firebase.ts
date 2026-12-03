@@ -11,7 +11,9 @@ import {
   getDocs,
   onSnapshot,
   query,
-  orderBy
+  orderBy,
+  where,
+  limit
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
@@ -248,6 +250,99 @@ export function subscribeToCylinderBookings(
 }
 
 /**
+ * Real-time subscription to a single Cylinder Order by Document ID (`SE-ORD-...`) or Order Number (`SE-2026-...`)
+ */
+export function subscribeToOrderById(
+  orderIdentifier: string,
+  onUpdate: (order: any | null) => void,
+  onError?: (error: Error) => void
+): () => void {
+  const trimmed = orderIdentifier.trim().replace(/^#/, '');
+  if (!trimmed) {
+    onUpdate(null);
+    return () => {};
+  }
+
+  // Normalize SE- prefix to uppercase so minor casing differences still match
+  const normalized = /^se-/i.test(trimmed) ? trimmed.toUpperCase() : trimmed;
+  const isValidDocId = /^[a-zA-Z0-9_-]{1,128}$/.test(normalized);
+
+  let docOrder: any | null = null;
+  let queryOrder: any | null = null;
+  let docSettled = !isValidDocId;
+  let querySettled = false;
+  let isActive = true;
+
+  const emit = () => {
+    if (!isActive) return;
+    const matched = docOrder || queryOrder;
+    if (matched) {
+      onUpdate(matched);
+    } else if (docSettled && querySettled) {
+      onUpdate(null);
+    }
+  };
+
+  const reportError = (err: unknown, path: string) => {
+    if (!isActive) return;
+    try {
+      handleFirestoreError(err, OperationType.GET, path);
+    } catch (wrappedErr: any) {
+      if (onError) {
+        onError(wrappedErr instanceof Error ? wrappedErr : new Error(String(wrappedErr)));
+      }
+    }
+  };
+
+  // 1. Direct document ID listener (e.g., SE-ORD-...)
+  let unsubDoc = () => {};
+  if (isValidDocId) {
+    unsubDoc = onSnapshot(
+      doc(db, 'orders', normalized),
+      (snap) => {
+        docSettled = true;
+        docOrder = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+        emit();
+      },
+      (error) => {
+        docSettled = true;
+        reportError(error, `orders/${normalized}`);
+      }
+    );
+  }
+
+  // 2. Order Number query listener (e.g., SE-2026-1234)
+  const orderQuery = query(
+    collection(db, 'orders'),
+    where('orderNumber', '==', normalized),
+    limit(1)
+  );
+  const unsubQuery = onSnapshot(
+    orderQuery,
+    (snap) => {
+      querySettled = true;
+      if (!snap.empty) {
+        const matchedDoc = snap.docs[0];
+        queryOrder = { id: matchedDoc.id, ...matchedDoc.data() };
+      } else {
+        queryOrder = null;
+      }
+      emit();
+    },
+    (error) => {
+      querySettled = true;
+      reportError(error, `orders?orderNumber=${normalized}`);
+    }
+  );
+
+  return () => {
+    isActive = false;
+    unsubDoc();
+    unsubQuery();
+  };
+}
+
+/**
  * Update cylinder booking status in Firestore
  */
 export async function updateCylinderBookingStatus(
@@ -300,3 +395,30 @@ export async function fetchInquiriesFromFirestore(): Promise<any[]> {
   }
 }
 
+/**
+ * Real-time subscription to Rate Inquiries from Firestore
+ */
+export function subscribeToInquiries(
+  onUpdate: (inquiries: any[]) => void,
+  onError?: (err: any) => void
+): () => void {
+  try {
+    const colRef = collection(db, 'inquiries');
+    return onSnapshot(
+      colRef,
+      (snap) => {
+        const list: any[] = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+        onUpdate(list);
+      },
+      (error) => {
+        console.warn('[Firebase] Inquiries subscription warning:', error);
+        if (onError) onError(error);
+      }
+    );
+  } catch (err) {
+    console.warn('[Firebase] Inquiries subscription exception:', err);
+    if (onError) onError(err);
+    return () => {};
+  }
+}

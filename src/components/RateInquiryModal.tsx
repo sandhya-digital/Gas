@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { X, Flame, PhoneCall, MessageCircle, AlertTriangle, Check } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Flame, PhoneCall, MessageCircle, AlertTriangle } from 'lucide-react';
 import { Language } from '../types';
-import { BUSINESS_INFO, CYLINDER_PRODUCTS } from '../data/content';
+import { BUSINESS_INFO } from '../data/content';
 
 interface RateInquiryModalProps {
   isOpen: boolean;
@@ -10,20 +10,34 @@ interface RateInquiryModalProps {
   initialBrand?: string;
 }
 
+const resolveBrandOption = (brand?: string) => {
+  if (!brand) return 'Go Gas Commercial (⭐ Recommended)';
+  const lower = brand.toLowerCase();
+  if (lower.includes('power')) return 'Power Gas Commercial (🔥 Popular Choice)';
+  if (lower.includes('bharat')) return 'Bharat Gas 19.2kg Commercial';
+  return 'Go Gas Commercial (⭐ Recommended)';
+};
+
 export const RateInquiryModal: React.FC<RateInquiryModalProps> = ({
   isOpen,
   onClose,
   lang,
   initialBrand
 }) => {
-  const [selectedBrand, setSelectedBrand] = useState(initialBrand || 'Bharat Gas 19kg');
+  const [selectedBrand, setSelectedBrand] = useState(resolveBrandOption(initialBrand));
   const [cylCount, setCylCount] = useState(3);
   const [clientName, setClientName] = useState('');
   const [location, setLocation] = useState('Nelamangala');
 
+  useEffect(() => {
+    if (isOpen) {
+      setSelectedBrand(resolveBrandOption(initialBrand));
+    }
+  }, [initialBrand, isOpen]);
+
   if (!isOpen) return null;
 
-  const handleWhatsAppSend = () => {
+  const buildWhatsAppUrl = () => {
     let msg = `*SANDHYA ENTERPRISES - COMMERCIAL RATE INQUIRY*\n\n`;
     if (clientName) msg += `*Client / Hotel Name:* ${clientName}\n`;
     msg += `*Product Needed:* ${selectedBrand}\n`;
@@ -31,9 +45,7 @@ export const RateInquiryModal: React.FC<RateInquiryModalProps> = ({
     msg += `*Delivery Area:* ${location}\n\n`;
     msg += `Please provide today's official wholesale commercial LPG rate & doorstep delivery schedule. Thank you!`;
 
-    const url = `https://wa.me/91${BUSINESS_INFO.phoneWhatsApp}?text=${encodeURIComponent(msg)}`;
-    window.open(url, '_blank');
-    onClose();
+    return `https://wa.me/91${BUSINESS_INFO.phoneWhatsApp}?text=${encodeURIComponent(msg)}`;
   };
 
   return (
@@ -142,13 +154,16 @@ export const RateInquiryModal: React.FC<RateInquiryModalProps> = ({
 
           {/* Action CTAs */}
           <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-2">
-            <button
-              onClick={handleWhatsAppSend}
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
               className="w-full sm:flex-1 py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>{lang === 'kn' ? 'ವಾಟ್ಸಾಪ್ ದರ ವಿಚಾರಣೆ' : 'Inquire on WhatsApp'}</span>
-            </button>
+            </a>
 
             <a
               href={`tel:${BUSINESS_INFO.phoneRateEnquiry}`}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   Flame,
   Wrench,
@@ -6,12 +7,8 @@ import {
   Calculator,
   UtensilsCrossed,
   MapPin,
-  ChevronRight,
-  ShieldCheck,
-  CheckCircle2,
   Sparkles,
-  ArrowRight,
-  ExternalLink
+  ArrowRight
 } from 'lucide-react';
 import { Language } from '../types';
 import { BrandShowcase } from './BrandShowcase';
@@ -30,15 +27,13 @@ interface HomePageSectionsHubProps {
   activeSection: HomeSectionId;
   onSelectSection: (sectionId: HomeSectionId) => void;
   onOpenInquiryModal: (brandId?: string) => void;
-  onOpenCustomerPortal: () => void;
 }
 
 export const HomePageSectionsHub: React.FC<HomePageSectionsHubProps> = ({
   lang,
   activeSection,
   onSelectSection,
-  onOpenInquiryModal,
-  onOpenCustomerPortal
+  onOpenInquiryModal
 }) => {
   const sections = [
     {
@@ -213,7 +208,7 @@ export const HomePageSectionsHub: React.FC<HomePageSectionsHubProps> = ({
           {/* Active Section Banner Header */}
           <div className="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
             <div className="flex items-center gap-2.5">
-              <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
               <span className="text-xs font-black uppercase tracking-wider text-orange-400">
                 {lang === 'kn' ? 'ಪ್ರಸ್ತುತ ವೀಕ್ಷಿಸುತ್ತಿರುವ ವಿಭಾಗ:' : 'CURRENTLY VIEWING PAGE:'}
               </span>
@@ -228,14 +223,13 @@ export const HomePageSectionsHub: React.FC<HomePageSectionsHubProps> = ({
               <span className="text-slate-400 hidden sm:inline text-[11px]">
                 {lang === 'kn' ? 'ಇತರ ಪುಟಗಳನ್ನು ನೋಡಲು ಮೇಲಿನ ಟ್ಯಾಬ್ ಬಳಸಿ' : 'Click any tab above to switch'}
               </span>
-              <button
-                type="button"
-                onClick={onOpenCustomerPortal}
-                className="px-2.5 py-1 rounded bg-orange-600/90 hover:bg-orange-600 text-white text-[11px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1"
+              <Link
+                to="/booking"
+                className="px-2.5 py-1 rounded bg-orange-600 hover:bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1"
               >
-                <span>{lang === 'kn' ? 'ಗ್ರಾಹಕರ ಲಾಗಿನ್' : 'Customer Portal'}</span>
+                <span>{lang === 'kn' ? 'ಸಿಲಿಂಡರ್ ಬುಕ್ ಮಾಡಿ' : 'Book Online'}</span>
                 <ArrowRight className="w-3 h-3" />
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -266,7 +260,6 @@ export const HomePageSectionsHub: React.FC<HomePageSectionsHubProps> = ({
               <div className="animate-in fade-in duration-300 space-y-4">
                 <OfficialCustomerShowcase
                   lang={lang}
-                  onOpenCustomerPortal={onOpenCustomerPortal}
                 />
                 <CustomerSegments
                   lang={lang}
@@ -277,38 +270,33 @@ export const HomePageSectionsHub: React.FC<HomePageSectionsHubProps> = ({
 
             {/* 4. Booking & Order Rate Quote Calculator */}
             {activeSection === 'calculator' && (
-              <div className="animate-in fade-in duration-300 space-y-8">
-                {/* Official Sandhya Enterprises Embedded AppSheet Form */}
-                <div className="space-y-4 pt-2">
-                  <div className="text-center max-w-xl mx-auto space-y-1">
-                    <span className="text-xs font-black uppercase tracking-wider text-orange-600 bg-orange-100 px-3 py-1 rounded-full border border-orange-200">
-                      {lang === 'kn' ? 'ಅಧಿಕೃತ AppSheet ನಮೂನೆ' : 'Official AppSheet Form'}
-                    </span>
-                    <h3 className="text-xl font-black text-slate-900">
-                      {lang === 'kn' ? 'ಆನ್‌ಲೈನ್ ಸಿಲಿಂಡರ್ ಬುಕಿಂಗ್' : 'Book Commercial Cylinders Online'}
-                    </h3>
-                  </div>
-                  {/* Official Sandhya Enterprises Direct AppSheet Button */}
-                  <div className="bg-slate-900 border-2 border-orange-500/40 rounded-3xl p-6 sm:p-8 text-center text-white space-y-4 max-w-2xl mx-auto shadow-xl">
-                    <p className="text-xs sm:text-sm text-slate-300">
-                      {lang === 'kn'
-                        ? 'ಸಂಧ್ಯಾ ಎಂಟರ್‌ಪ್ರೈಸಸ್ ಅಧಿಕೃತ ಗೂಗಲ್ AppSheet ಬುಕಿಂಗ್ ಲಿಂಕ್ ಮೂಲಕ ಯಾವುದೇ ತಡೆ ಇಲ್ಲದೆ ತಕ್ಷಣವೇ ಆರ್ಡರ್ ಸಲ್ಲಿಸಿ.'
-                        : 'Access the official Sandhya Enterprises Google AppSheet portal directly in full resolution.'}
-                    </p>
-                    <a 
-                      href="https://www.appsheet.com/start/789fbccb-644c-4975-a5ab-c345a8a4b5ac" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-black text-sm uppercase tracking-wider transition-all shadow-xl hover:shadow-orange-500/25 active:scale-95 border border-orange-400/40 cursor-pointer"
+              <div className="animate-in fade-in duration-300 space-y-6">
+                <div className="bg-slate-900 border border-orange-500/40 rounded-2xl p-6 text-center text-white space-y-3 max-w-3xl mx-auto">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30 inline-block">
+                    {lang === 'kn' ? 'ಲಾಗಿನ್ ಇಲ್ಲದೆ ನೇರ ಬುಕಿಂಗ್' : 'Zero-Login Online Ordering'}
+                  </span>
+                  <h3 className="text-xl font-black text-white">
+                    {lang === 'kn' ? 'ಆನ್‌ಲೈನ್ ಸಿಲಿಂಡರ್ ಬುಕಿಂಗ್ & ಟ್ರ್ಯಾಕಿಂಗ್' : 'Book & Track Commercial Cylinders Online'}
+                  </h3>
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <Link
+                      to="/booking"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-black text-xs uppercase tracking-wider transition"
                     >
-                      <Sparkles className="w-5 h-5 text-amber-200" />
-                      <span>{lang === 'kn' ? 'ಒಪನ್ ಮಾಡಿ / Open AppSheet Booking' : 'ಒಪನ್ ಮಾಡಿ / Open AppSheet Booking'}</span>
-                      <ExternalLink className="w-4 h-4 text-white" />
-                    </a>
+                      <Flame className="w-4 h-4" />
+                      <span>{lang === 'kn' ? 'ಸಿಲಿಂಡರ್ ಬುಕ್ ಮಾಡಿ' : 'Book Cylinder Now'}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <Link
+                      to="/track-order"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-xs uppercase tracking-wider border border-slate-700 transition"
+                    >
+                      <span>{lang === 'kn' ? 'ಆರ್ಡರ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ' : 'Track My Order'}</span>
+                    </Link>
                   </div>
                 </div>
 
-                <div className="border-t border-slate-200 pt-6">
+                <div className="border-t border-slate-200 pt-4">
                   <OrderQuoteCalculator
                     lang={lang}
                   />

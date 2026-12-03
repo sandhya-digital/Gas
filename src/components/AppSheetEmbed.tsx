@@ -83,7 +83,7 @@ export const AppSheetEmbed: React.FC<AppSheetEmbedProps> = ({
               <span className="font-mono text-orange-400 font-bold text-[10px] block">FEATURE 03</span>
               <strong className="text-white block mt-0.5">{lang === 'kn' ? 'ಎಲ್ಲಾ ಬ್ರ್ಯಾಂಡ್‌ಗಳು' : 'All Commercial Brands'}</strong>
               <span className="text-slate-400 text-[11px] block mt-0.5">
-                {lang === 'kn' ? 'ಭಾರತ್ ಗ್ಯಾಸ್, ಇಂಡೇನ್ ಮತ್ತು ಹೆಚ್‌ಪಿ ಗ್ಯಾಸ್' : 'Bharat Gas, Indane & HP Commercial cylinders'}
+                {lang === 'kn' ? 'ಗೋ ಗ್ಯಾಸ್, ಪವರ್ ಗ್ಯಾಸ್ ಮತ್ತು ಭಾರತ್ ಗ್ಯಾಸ್' : 'Go Gas, Power Gas & Bharat Gas Commercial'}
               </span>
             </div>
           </div>

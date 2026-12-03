@@ -59,7 +59,15 @@ export const FaqAndRulesPage: React.FC<FaqAndRulesPageProps> = ({ lang }) => {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-colors shadow-xs"
             >
               <PhoneCall className="w-3.5 h-3.5 text-orange-400" />
-              <span>{lang === 'kn' ? 'ತುರ್ತು ಸಹಾಯ: +91 8073407706' : 'Helpline: +91 8073407706'}</span>
+              <span>{lang === 'kn' ? `ದರ ವಿಚಾರಣೆ: +91 ${BUSINESS_INFO.phoneRateEnquiry}` : `Rate Enquiry: +91 ${BUSINESS_INFO.phoneRateEnquiry}`}</span>
+            </a>
+
+            <a
+              href={`tel:${BUSINESS_INFO.phoneHelpline}`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-700 text-white font-bold text-xs hover:bg-red-800 transition-colors shadow-xs"
+            >
+              <PhoneCall className="w-3.5 h-3.5 text-white" />
+              <span>{lang === 'kn' ? `24/7 ಸಹಾಯವಾಣಿ: +91 ${BUSINESS_INFO.phoneHelpline}` : `24/7 Helpline: +91 ${BUSINESS_INFO.phoneHelpline}`}</span>
             </a>
 
             <a
@@ -119,8 +127,8 @@ export const FaqAndRulesPage: React.FC<FaqAndRulesPageProps> = ({ lang }) => {
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {lang === 'kn'
-                  ? 'ಪ್ರತಿ ಸರಬರಾಜಿಗೂ ಅಧಿಕೃತ ಜಿಎಸ್‌ಟಿ ಇನ್‌ವಾಯ್ಸ್ (GSTIN: 29ESYPS6864C1Z0) ನೀಡಲಾಗುತ್ತದೆ. ಯುಪಿಐ, ನೆಫ್ಟ್ ಅಥವಾ ಅಧಿಕೃತ ಚೆಕ್ ಮೂಲಕ ಪಾವತಿ ಮಾಡಬಹುದು. ನಗದು ಪಾವತಿಗೆ ತ್ವರಿತ ರಸೀದಿ ಕಡ್ಡಾಯ.'
-                  : 'Every commercial dispatch is accompanied by an official GST tax invoice. We accept UPI, NEFT, commercial account-payee cheques, or cash with instant digital acknowledgment.'}
+                  ? `ಪ್ರತಿ ಸರಬರಾಜಿಗೂ ಅಧಿಕೃತ ಜಿಎಸ್‌ಟಿ ಇನ್‌ವಾಯ್ಸ್ (GSTIN: ${BUSINESS_INFO.gstin}) ನೀಡಲಾಗುತ್ತದೆ. ಯುಪಿಐ, ನೆಫ್ಟ್ ಅಥವಾ ಅಧಿಕೃತ ಚೆಕ್ ಮೂಲಕ ಪಾವತಿ ಮಾಡಬಹುದು. ನಗದು ಪಾವತಿಗೆ ತ್ವರಿತ ರಸೀದಿ ಕಡ್ಡಾಯ.`
+                  : `Every commercial dispatch is accompanied by an official GST tax invoice (GSTIN: ${BUSINESS_INFO.gstin}). We accept UPI, NEFT, commercial account-payee cheques, or cash with instant digital acknowledgment.`}
               </p>
             </div>
 
@@ -159,8 +167,8 @@ export const FaqAndRulesPage: React.FC<FaqAndRulesPageProps> = ({ lang }) => {
               </h3>
               <p className="text-xs text-orange-100">
                 {lang === 'kn'
-                  ? 'ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್‌ನೊಂದಿಗೆ ಆನ್‌ಲೈನ್ ಬುಕಿಂಗ್ ಮಾಡಿ ಅಥವಾ ಗೂಗಲ್ ಫಾರ್ಮ್ ಬಳಸಿ.'
-                  : 'Fast dispatch across Nelamangala and Tumkur Road within 2 to 4 hours.'}
+                  ? 'ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್‌ನೊಂದಿಗೆ ಯಾವುದೇ ಲಾಗಿನ್ ಇಲ್ಲದೆ ತಕ್ಷಣ ಆನ್‌ಲೈನ್ ಅಥವಾ WhatsApp ಮೂಲಕ ಬುಕ್ ಮಾಡಿ.'
+                  : 'Fast dispatch across Nelamangala and Tumkur Road within 2 to 4 hours — zero login required.'}
               </p>
             </div>
 

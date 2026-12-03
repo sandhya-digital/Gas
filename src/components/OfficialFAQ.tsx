@@ -62,8 +62,8 @@ export const OFFICIAL_FAQS: FAQItem[] = [
     badgeKn: 'ತುರ್ತು 24/7 ಬ್ಯಾಕಪ್',
     qEn: 'Do you provide emergency backup delivery if gas runs out during peak kitchen hours?',
     qKn: 'ರಾತ್ರಿ ಅಥವಾ ಪೀಕ್ ಅವರ್‌ಗಳಲ್ಲಿ ಗ್ಯಾಸ್ ಮುಗಿದರೆ ತುರ್ತು ಡೆಲಿವರಿ ಸೌಲಭ್ಯವಿದೆಯೇ?',
-    aEn: 'Yes. Authorized commercial clients (Hotels, Cloud Kitchens, Caterers, and Marriage Halls) can trigger an instant 1-Click reorder from their Private Customer Portal or call our 24/7 hotline at +91 8152889500 for emergency replenishment.',
-    aKn: 'ಹೌದು. ನಮ್ಮಲ್ಲಿ ನೋಂದಾಯಿತ ಹೋಟೆಲ್‌ಗಳು, ಕ್ಲೌಡ್ ಕಿಚನ್‌ಗಳು, ಕಲ್ಯಾಣ ಮಂಟಪಗಳು ತಮ್ಮ ಖಾಸಗಿ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ "1-ಕ್ಲಿಕ್ ಆರ್ಡರ್" ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ನಮ್ಮ 24/7 ತುರ್ತು ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆ +91 8152889500 ಗೆ ಕರೆ ಮಾಡಿ ತಕ್ಷಣದ ಬ್ಯಾಕಪ್ ಸಿಲಿಂಡರ್ ಪಡೆಯಬಹುದು.'
+    aEn: 'Yes. Commercial clients (Hotels, Cloud Kitchens, Caterers, and Marriage Halls) can place an instant refill booking online with zero login or call our 24/7 emergency helpline at +91 8152889500 for priority dispatch.',
+    aKn: 'ಹೌದು. ಹೋಟೆಲ್‌ಗಳು, ಕ್ಲೌಡ್ ಕಿಚನ್‌ಗಳು ಮತ್ತು ಕಲ್ಯಾಣ ಮಂಟಪಗಳು ಯಾವುದೇ ಲಾಗಿನ್ ಇಲ್ಲದೆ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ತಕ್ಷಣ ಬುಕ್ ಮಾಡಬಹುದು ಅಥವಾ ನಮ್ಮ 24/7 ತುರ್ತು ಸಹಾಯವಾಣಿ +91 8152889500 ಗೆ ಕರೆ ಮಾಡಿ ಬ್ಯಾಕಪ್ ಸಿಲಿಂಡರ್ ಪಡೆಯಬಹುದು.'
   },
 
   // CATEGORY: PAYMENT TERMS & LEDGER
@@ -84,8 +84,8 @@ export const OFFICIAL_FAQS: FAQItem[] = [
     badgeKn: 'ವಾಣಿಜ್ಯ ಕ್ರೆಡಿಟ್ ಪಾಲಿಸಿ',
     qEn: 'How does the commercial credit limit and rolling ledger settlement work for regular businesses?',
     qKn: 'ಹೋಟೆಲ್‌ಗಳು ಮತ್ತು ನಿರಂತರ ಗ್ರಾಹಕರಿಗೆ ಕ್ರೆಡಿಟ್ (ಉದ್ದರಿ) ಸೌಲಭ್ಯ ಮತ್ತು ಲೆಡ್ಜರ್ ಲೆಕ್ಕ ಹೇಗೆ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ?',
-    aEn: 'High-volume commercial establishments (Hotels, Industrial Canteens, Caterers) with verified GST/Trade registration qualify for scheduled rolling weekly or monthly credit limits. The customer can review their live Outstanding Balance (ಬಾಕಿ ಹಣ) and invoice history anytime in the Private Customer Portal.',
-    aKn: 'ನಿಯಮಿತವಾಗಿ ದೊಡ್ಡ ಪ್ರಮಾಣದಲ್ಲಿ ಸಿಲಿಂಡರ್ ಬಳಸುವ ಹೋಟೆಲ್‌ಗಳು ಹಾಗೂ ಸಂಸ್ಥೆಗಳಿಗೆ (GST ಮತ್ತು ಉದ್ಯಮ ದಾಖಲೆ ಪರಿಶೀಲನೆಯ ನಂತರ) ವಾರದ ಅಥವಾ ತಿಂಗಳ ಕ್ರೆಡಿಟ್ ಸೌಲಭ್ಯ ನೀಡಲಾಗುತ್ತದೆ. ಗ್ರಾಹಕರು ತಮ್ಮ ಖಾಸಗಿ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಬಾಕಿ ಹಣ (Balance) ಮತ್ತು ಹಿಂದಿನ ಬಿಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಬಹುದು.'
+    aEn: 'High-volume commercial establishments (Hotels, Industrial Canteens, Caterers) with verified GST/Trade registration qualify for scheduled rolling weekly or monthly credit limits. Official GST invoices and balance statements are issued directly via official email and WhatsApp billing.',
+    aKn: 'ನಿಯಮಿತವಾಗಿ ದೊಡ್ಡ ಪ್ರಮಾಣದಲ್ಲಿ ಸಿಲಿಂಡರ್ ಬಳಸುವ ಹೋಟೆಲ್‌ಗಳು ಹಾಗೂ ಸಂಸ್ಥೆಗಳಿಗೆ (GST ಮತ್ತು ಉದ್ಯಮ ದಾಖಲೆ ಪರಿಶೀಲನೆಯ ನಂತರ) ವಾರದ ಅಥವಾ ತಿಂಗಳ ಕ್ರೆಡಿಟ್ ಸೌಲಭ್ಯ ನೀಡಲಾಗುತ್ತದೆ. ಅಧಿಕೃತ ಜಿಎಸ್‌ಟಿ ಇನ್‌ವಾಯ್ಸ್ ಮತ್ತು ಬಾಕಿ ವಿವರಗಳನ್ನು ನೇರವಾಗಿ WhatsApp ಹಾಗೂ ಇಮೇಲ್ ಮೂಲಕ ನೀಡಲಾಗುತ್ತದೆ.'
   },
   {
     id: 'faq-pay-3',
@@ -144,12 +144,12 @@ export const OFFICIAL_FAQS: FAQItem[] = [
   {
     id: 'faq-priv-2',
     category: 'privacy',
-    badgeEn: 'Role-Based Flow',
-    badgeKn: 'ಅಧಿಕೃತ ಚಾನಲ್ ನಿಯಂತ್ರಣ',
-    qEn: 'How does the role-based workflow route customer orders to distributors and admin desks?',
-    qKn: 'ಗ್ರಾಹಕರು ಆರ್ಡರ್ ಮಾಡಿದಾಗ ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್‌ಗೆ ಮತ್ತು ಅಡ್ಮಿನ್‌ಗೆ ಡೇಟಾ ಹೇಗೆ ತಲುಪುತ್ತದೆ?',
-    aEn: 'When a customer places an order, it is securely transmitted directly to the authorized Distributor Operations Desk for dispatch without public exposure. Both customer transactions and distributor delivery/collection logs are simultaneously audited by the master Admin Command Center with tamper-evident tracking.',
-    aKn: 'ಗ್ರಾಹಕರು ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿದಾಗ, ಆ ಮಾಹಿತಿ ನೇರವಾಗಿ ನಮ್ಮ ಅಧಿಕೃತ ವಿತರಕರ ಡೆಸ್ಕ್‌ಗೆ (Distributor Desk) ಡಿಸ್ಪ್ಯಾಚ್‌ಗಾಗಿ ತಲುಪುತ್ತದೆ. ಅದೇ ಸಮಯದಲ್ಲಿ, ವಿತರಕರು ಡೆಲಿವರಿ ಮಾಡಿದ ಹಾಗೂ ಹಣ ಸಂಗ್ರಹಿಸಿದ ಪ್ರತಿಯೊಂದು ಲಾಗ್ ನೇರವಾಗಿ ಸೆಂಟ್ರಲ್ ಅಡ್ಮಿನ್ ಪ್ಯಾನೆಲ್‌ಗೆ (Admin Panel) ರವಾನೆಯಾಗುತ್ತದೆ. ಡೇಟಾ ಸೋರಿಕೆಗೆ ಯಾವುದೇ ಅವಕಾಶವಿರುವುದಿಲ್ಲ.'
+    badgeEn: 'Live Dispatch & Tracking',
+    badgeKn: 'ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ವ್ಯವಸ್ಥೆ',
+    qEn: 'How can customers book and track their cylinder dispatch in real time without creating an account?',
+    qKn: 'ಯಾವುದೇ ಲಾಗಿನ್ ಇಲ್ಲದೆ ಗ್ರಾಹಕರು ಆರ್ಡರ್ ಮಾಡಿ ಹೇಗೆ ಲೈವ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಬಹುದು?',
+    aEn: 'Once you submit a cylinder order on our website, you immediately receive a unique Order ID (e.g., SE-2026-XXXX). Enter this Order ID anytime in the Track My Order page to view real-time status updates (Pending, Confirmed, Dispatched, or Delivered) directly from our dispatch database.',
+    aKn: 'ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಸಲ್ಲಿಸಿದ ತಕ್ಷಣ ನಿಮಗೆ ವಿಶೇಷ ಆರ್ಡರ್ ಐಡಿ (Order ID) ದೊರೆಯುತ್ತದೆ. ಯಾವುದೇ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಲಾಗಿನ್ ಇಲ್ಲದೆ "Track Order" ಪುಟದಲ್ಲಿ ನಿಮ್ಮ ಆರ್ಡರ್ ಐಡಿ ನಮೂದಿಸಿ ಸಿಲಿಂಡರ್ ಸ್ಥಿತಿಯನ್ನು ಲೈವ್ ಆಗಿ ನೋಡಬಹುದು.'
   }
 ];
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ShieldCheck,
   Zap,
@@ -10,21 +11,18 @@ import {
   CheckCircle2,
   ArrowRight,
   Eye,
-  Lock
+  Search
 } from 'lucide-react';
 import { Language, CylinderProduct } from '../types';
 import { OFFICIAL_CUSTOMER_BENEFITS, CYLINDER_PRODUCTS, BUSINESS_INFO } from '../data/content';
 
 interface OfficialCustomerShowcaseProps {
   lang: Language;
-  onOpenCustomerPortal: () => void;
   onSelectProduct?: (prod: CylinderProduct) => void;
 }
 
 export const OfficialCustomerShowcase: React.FC<OfficialCustomerShowcaseProps> = ({
-  lang,
-  onOpenCustomerPortal,
-  onSelectProduct
+  lang
 }) => {
   const content = OFFICIAL_CUSTOMER_BENEFITS[lang];
   const [selectedCylinder, setSelectedCylinder] = useState<CylinderProduct>(CYLINDER_PRODUCTS[0]);
@@ -120,13 +118,13 @@ export const OfficialCustomerShowcase: React.FC<OfficialCustomerShowcaseProps> =
               </h3>
             </div>
             <div className="flex items-center gap-2">
-              <button
-                onClick={onOpenCustomerPortal}
+              <Link
+                to="/booking"
                 className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-md transition-all whitespace-nowrap"
               >
-                <Lock className="w-3.5 h-3.5" />
-                <span>{lang === 'kn' ? 'ಗ್ರಾಹಕರ ಲಾಗಿನ್' : 'Customer Portal'}</span>
-              </button>
+                <Flame className="w-3.5 h-3.5" />
+                <span>{lang === 'kn' ? 'ಆನ್‌ಲೈನ್ ಬುಕಿಂಗ್' : 'Instant Booking'}</span>
+              </Link>
               <a
                 href={`tel:${BUSINESS_INFO.phoneRateEnquiry}`}
                 className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5 border border-slate-700 transition-all whitespace-nowrap"
@@ -138,7 +136,7 @@ export const OfficialCustomerShowcase: React.FC<OfficialCustomerShowcaseProps> =
           </div>
 
           {/* Cylinder Selector Tabs */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3">
             {CYLINDER_PRODUCTS.map((prod) => {
               const isSelected = selectedCylinder.id === prod.id;
               return (
@@ -205,13 +203,13 @@ export const OfficialCustomerShowcase: React.FC<OfficialCustomerShowcaseProps> =
                 <span>{lang === 'kn' ? 'ವಾಟ್ಸಾಪ್ ಬುಕಿಂಗ್' : 'Book on WhatsApp'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
-              <button
-                onClick={onOpenCustomerPortal}
+              <Link
+                to="/track-order"
                 className="w-full px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black uppercase tracking-wider text-center border border-slate-700 transition-all flex items-center justify-center gap-2"
               >
-                <Lock className="w-3.5 h-3.5 text-orange-400" />
-                <span>{lang === 'kn' ? '1-ಕ್ಲಿಕ್ ಆರ್ಡರ್ ಪೋರ್ಟಲ್' : '1-Click Customer Portal'}</span>
-              </button>
+                <Search className="w-3.5 h-3.5 text-orange-400" />
+                <span>{lang === 'kn' ? 'ಆರ್ಡರ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ' : 'Track My Order Live'}</span>
+              </Link>
             </div>
           </div>
         </div>

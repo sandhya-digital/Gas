@@ -3,536 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sandhya Enterprises - Gas Booking</title>
-    <!-- Social & SEO Meta Tags -->
-    <meta property="og:title" content="Sandhya Enterprises Commercial & Domestic LPG Gas Agency" />
-    <meta property="og:description" content="Sandhya Enterprises: Authorized commercial & domestic LPG cylinder supplier, pipeline setup & 24/7 delivery in Nelamangala & Bangalore." />
-    <meta property="og:image" content="https://sandhya-enterprises-gas.github.io/your-logo.png" />
-    <meta property="og:url" content="https://sandhya-enterprises-gas.github.io/gas-booking.html" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://sandhya-enterprises-gas.github.io/your-logo.png" />
-    <!-- PWA App Setup -->
-    <meta name="theme-color" content="#d32f2f">
-    <meta name="mobile-web-app-capable" content="yes">
-    
-    <!-- Google Fonts & Icons (Non-Render-Blocking) -->
+    <title>Sandhya Enterprises - Commercial LPG Booking & Order Tracking</title>
+    <meta property="og:title" content="Sandhya Enterprises - Commercial LPG Gas Agency" />
+    <meta property="og:description" content="Sandhya Enterprises: Authorized Go Gas, Power Gas & Bharat Gas commercial LPG supplier (12kg, 15kg, 17kg, 19.2kg, 33kg LOT) in Nelamangala." />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta name="theme-color" content="#0f172a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    </noscript>
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        body {
-            background-color: #f4f6f9;
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* Header Style */
-        header {
-            background: linear-gradient(135deg, #d32f2f, #b71c1c);
-            color: white;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-
-        header h1 {
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        header p {
-            font-size: 14px;
-            opacity: 0.9;
-            margin-top: 4px;
-        }
-
-        /* Container */
-        .container {
-            max-width: 500px;
-            width: 90%;
-            margin: 30px auto;
-            flex: 1;
-        }
-
-        /* Card Design */
-        .card {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 25px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-            margin-bottom: 20px;
-            border: 1px solid #eef2f5;
-        }
-
-        .card h2 {
-            font-size: 20px;
-            color: #1a202c;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* Alert message */
-        .alert-banner {
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 14px;
-            margin-bottom: 15px;
-            display: none;
-        }
-        .alert-success {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            border: 1px solid #c8e6c9;
-        }
-        .alert-error {
-            background-color: #ffebee;
-            color: #c62828;
-            border: 1px solid #ffcdd2;
-        }
-
-        /* Form Inputs & Buttons */
-        .input-group {
-            margin-bottom: 15px;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #4a5568;
-        }
-
-        .input-group input, .input-group select {
-            width: 100%;
-            padding: 14px;
-            font-size: 15px;
-            border: 1.5px solid #cbd5e0;
-            border-radius: 10px;
-            outline: none;
-            transition: all 0.3s;
-            background-color: #fff;
-        }
-
-        .input-group input:focus, .input-group select:focus {
-            border-color: #d32f2f;
-            box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.15);
-        }
-
-        .btn {
-            width: 100%;
-            padding: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            color: white;
-            background-color: #d32f2f;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.1s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn:hover {
-            background-color: #b71c1c;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-google {
-            background-color: #4285f4;
-            margin-top: 10px;
-        }
-
-        .btn-google:hover {
-            background-color: #3367d6;
-        }
-
-        .btn-secondary {
-            background-color: #4a5568;
-            margin-top: 8px;
-        }
-        .btn-secondary:hover {
-            background-color: #2d3748;
-        }
-
-        /* Tab Buttons */
-        .auth-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 12px;
-            background: #edf2f7;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            color: #4a5568;
-            transition: all 0.2s;
-        }
-
-        .tab-btn.active {
-            background: #d32f2f;
-            color: white;
-        }
-
-        /* User Profile Bar */
-        .user-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #e3f2fd;
-            padding: 14px 18px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            font-size: 15px;
-            font-weight: 600;
-            color: #0d47a1;
-            border: 1px solid #bbdefb;
-        }
-
-        .logout-link {
-            color: #d32f2f;
-            cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            text-decoration: none;
-        }
-        .logout-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Order item styling */
-        .order-card {
-            background: #f7fafc;
-            padding: 14px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            border-left: 4px solid #d32f2f;
-            border-top: 1px solid #edf2f7;
-            border-right: 1px solid #edf2f7;
-            border-bottom: 1px solid #edf2f7;
-        }
-
-        .order-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-        }
-
-        .order-title {
-            font-weight: 700;
-            color: #1a202c;
-            font-size: 15px;
-        }
-
-        .order-status {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .status-pending { background: #fff3e0; color: #e65100; }
-        .status-confirmed { background: #e3f2fd; color: #1565c0; }
-        .status-dispatched { background: #ede7f6; color: #512da8; }
-        .status-delivered { background: #e8f5e9; color: #2e7d32; }
-        .status-cancelled { background: #ffebee; color: #c62828; }
-
-        .order-meta {
-            font-size: 13px;
-            color: #334155;
-            margin-top: 4px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 18px;
-            font-size: 13px;
-            color: #334155;
-            background: #fff;
-            border-top: 1px solid #eef2f5;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: #f1f5f9; color: #0f172a; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px; text-align: center; border-bottom: 4px solid #f97316; }
+        header h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+        header p { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
+        .container { max-width: 680px; width: 92%; margin: 28px auto; flex: 1; }
+        .card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); margin-bottom: 20px; border: 1px solid #e2e8f0; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; margin-bottom: 8px; }
+        .card h2 { font-size: 19px; color: #0f172a; margin-bottom: 6px; font-weight: 800; }
+        .card p.sub { font-size: 13px; color: #475569; margin-bottom: 18px; }
+        .alert { padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 16px; display: none; }
+        .alert-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .alert-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+        .input-group { margin-bottom: 14px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #334155; text-transform: uppercase; letter-spacing: 0.03em; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; font-size: 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; outline: none; background: #fff; color: #0f172a; }
+        .input-group input:focus, .input-group select:focus { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15); }
+        .btn { width: 100%; padding: 13px 16px; font-size: 14px; font-weight: 800; color: #fff; background: #ea580c; border: none; border-radius: 10px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.04em; transition: background 0.2s; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn:hover { background: #c2410c; }
+        .btn-dark { background: #0f172a; }
+        .btn-dark:hover { background: #1e293b; }
+        .order-card { background: #f8fafc; padding: 14px; border-radius: 12px; margin-top: 14px; border: 1px solid #e2e8f0; border-left: 4px solid #ea580c; }
+        .status-pill { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; }
+        .links-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+        .links-row a { color: #ea580c; font-weight: 700; font-size: 12px; text-decoration: none; }
+        .links-row a:hover { text-decoration: underline; }
+        footer { text-align: center; padding: 18px; font-size: 12px; color: #475569; background: #fff; border-top: 1px solid #e2e8f0; }
     </style>
 </head>
 <body>
-
-    <!-- App Header -->
     <header>
-        <h1><i class="fa-solid fa-fire-flame-curved"></i> Sandhya Enterprises</h1>
-        <p>Commercial & Domestic LPG Cylinder Service • Nelamangala</p>
+        <h1>Sandhya Enterprises</h1>
+        <p>Authorized Go Gas • Power Gas • Bharat Gas Commercial LPG | Sharapurapalya, Nelamangala - 562123</p>
     </header>
 
     <div class="container">
-        <!-- Toast / Status Banner -->
-        <div id="status-banner" class="alert-banner"></div>
+        <div id="status-banner" class="alert"></div>
 
-        <!-- 1. TOP/MAIN SECTION: PROMINENT FOR CUSTOMERS -->
-        <div class="card" style="background: linear-gradient(135deg, #ffffff 0%, #fff7f7 100%); border-top: 4px solid #d32f2f;">
-            <div style="text-align: center; margin-bottom: 20px;">
-                <span style="display: inline-block; padding: 4px 12px; background: rgba(211, 47, 47, 0.1); color: #d32f2f; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
-                    🔥 Official Customer Booking Tools
-                </span>
-                <h2 style="justify-content: center; font-size: 22px; font-weight: 700; margin-top: 8px; margin-bottom: 4px;">
-                    Commercial & Domestic Gas Booking
-                </h2>
-                <p style="font-size: 13px; color: #718096;">
-                    Select your preferred booking option below for doorstep cylinder dispatch.
-                </p>
-            </div>
+        <div class="card">
+            <span class="badge">Zero Login • Instant Dispatch</span>
+            <h2>Book Commercial LPG Cylinder Online</h2>
+            <p class="sub">Available variants strictly: 12 KG, 15 KG, 17 KG, 19.2 KG &amp; 33 KG LOT (No 45 KG / 47.5 KG).</p>
 
-            <!-- Customer Tool 2: New Customer Booking (Google Form) -->
-            <a href="https://forms.gle/msHNBSBVB9xy2T787" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: block; margin-bottom: 16px;">
-                <div style="background: #e8f5e9; border: 1.5px solid #a5d6a7; border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s;" onmouseover="this.style.background='#c8e6c9'" onmouseout="this.style.background='#e8f5e9'">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 42px; height: 42px; border-radius: 10px; background: #2e7d32; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px;">
-                            <i class="fa-solid fa-file-lines"></i>
-                        </div>
-                        <div>
-                            <span style="font-size: 11px; font-weight: 700; color: #2e7d32; text-transform: uppercase; letter-spacing: 0.5px; display: block;">
-                                ✓ Zero Login Required
-                            </span>
-                            <strong style="color: #1b5e20; font-size: 16px; display: block;">
-                                New Customer Booking (Google Form)
-                            </strong>
-                            <span style="font-size: 12px; color: #4b6b4e;">
-                                First-time orders for hotels, caterers & restaurants
-                            </span>
-                        </div>
+            <form id="booking-form">
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label for="cust-name">Business / Contact Name *</label>
+                        <input type="text" id="cust-name" required placeholder="e.g. Hotel Udupi Grand">
                     </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square" style="color: #2e7d32; font-size: 18px;"></i>
+                    <div class="input-group">
+                        <label for="cust-phone">Mobile Number *</label>
+                        <input type="tel" id="cust-phone" required placeholder="10-digit mobile">
+                    </div>
                 </div>
-            </a>
 
-            <!-- Customer Tool 1 Header Indicator: Firebase Cylinder Booking -->
-            <div style="background: #fff3e0; border: 1.5px solid #ffcc80; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-fire" style="color: #e65100; font-size: 20px;"></i>
-                <div>
-                    <strong style="color: #e65100; font-size: 14px; display: block;">
-                        Firebase Cylinder Booking (Email/Google Login)
-                    </strong>
-                    <span style="font-size: 12px; color: #795548;">
-                        Sign in with Google or Email below to book with live Firestore database tracking.
-                    </span>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label for="gas-brand">Preferred LPG Agency *</label>
+                        <select id="gas-brand" required>
+                            <option value="Go Gas">Go Gas (Recommended - Best Seller)</option>
+                            <option value="Power Gas">Power Gas (Popular - High Pressure)</option>
+                            <option value="Bharat Gas">Bharat Gas (Commercial Standard)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="cylinder-type">Cylinder Capacity *</label>
+                        <select id="cylinder-type" required>
+                            <option value="12 KG Commercial">12 KG Commercial / Composite</option>
+                            <option value="15 KG Commercial">15 KG Commercial</option>
+                            <option value="17 KG Commercial">17 KG Commercial / Elite Composite</option>
+                            <option value="19.2 KG Commercial" selected>19.2 KG Commercial VOT</option>
+                            <option value="33 KG LOT Commercial">33 KG LOT Commercial</option>
+                        </select>
+                    </div>
                 </div>
-            </div>
 
-            <!-- LOGGED OUT VIEW: LOGIN OPTIONS (Firebase Email / Google / Phone) -->
-            <div id="auth-section">
-            <h2><i class="fa-solid fa-user-lock"></i> Login / Sign Up</h2>
-
-            <div class="auth-tabs">
-                <button id="tab-phone-btn" class="tab-btn active" onclick="switchAuthTab('phone')">
-                    <i class="fa-solid fa-mobile-screen"></i> Phone OTP
-                </button>
-                <button id="tab-email-btn" class="tab-btn" onclick="switchAuthTab('email')">
-                    <i class="fa-solid fa-envelope"></i> Email
-                </button>
-            </div>
-
-            <!-- Phone OTP Form -->
-            <div id="phone-form">
-                <div id="recaptcha-container" style="margin-bottom: 12px;"></div>
-                <div class="input-group">
-                    <label for="phone-number">Mobile Number (with country code)</label>
-                    <input type="tel" id="phone-number" name="tel" autocomplete="tel" placeholder="+91 8073407706" value="+91 ">
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label for="cylinder-qty">Quantity *</label>
+                        <input type="number" id="cylinder-qty" value="2" min="1" max="100" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="cust-address">Delivery Address / Area *</label>
+                        <input type="text" id="cust-address" required placeholder="Nelamangala / Tumkur Rd (562123)">
+                    </div>
                 </div>
-                <button id="send-otp-btn" class="btn" onclick="sendOTP()">
-                    <i class="fa-solid fa-paper-plane"></i> Send OTP
-                </button>
 
-                <div id="otp-group" class="input-group" style="display: none; margin-top: 15px;">
-                    <label for="otp-input">Enter 6-Digit OTP</label>
-                    <input type="text" id="otp-input" name="one-time-code" autocomplete="one-time-code" placeholder="123456" maxlength="6" style="letter-spacing: 0.25em; text-align: center; font-size: 18px; font-weight: 700;">
-                    <button class="btn" style="background:#2e7d32; margin-top: 10px;" onclick="verifyOTP()">
-                        <i class="fa-solid fa-check"></i> Verify OTP & Login
-                    </button>
-                </div>
-            </div>
-
-            <!-- Email Form (Hidden by default) -->
-            <div id="email-form" style="display: none;">
-                <div class="input-group">
-                    <label for="email-input">Email Address</label>
-                    <input type="email" id="email-input" name="email" autocomplete="username email" placeholder="customer@gmail.com">
-                </div>
-                <div class="input-group">
-                    <label for="password-input">Password</label>
-                    <input type="password" id="password-input" name="password" autocomplete="current-password" placeholder="••••••••">
-                </div>
-                <button class="btn" onclick="loginEmail()">
-                    <i class="fa-solid fa-right-to-bracket"></i> Sign In with Email
-                </button>
-                <button class="btn btn-secondary" onclick="registerEmail()">
-                    <i class="fa-solid fa-user-plus"></i> Create New Account
-                </button>
-            </div>
-
-            <hr style="margin: 20px 0; border: 0.5px solid #edf2f7;">
-
-            <!-- Google Login -->
-            <button class="btn btn-google" onclick="loginGoogle()">
-                <i class="fa-brands fa-google"></i> Sign In with Google
-            </button>
+                <button type="submit" id="book-btn" class="btn">Confirm Cylinder Booking</button>
+            </form>
         </div>
 
-        <!-- LOGGED IN VIEW: BOOKING & DASHBOARD -->
-        <div id="app-section" style="display: none;">
-            
-            <!-- Welcome Bar -->
-            <div class="user-bar">
-                <span><i class="fa-solid fa-circle-user"></i> <span id="user-display">Customer</span></span>
-                <span class="logout-link" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+        <div class="card">
+            <span class="badge">Real-Time Firestore Lookup</span>
+            <h2>Track My Order</h2>
+            <p class="sub">Enter your Order ID (e.g. SE-2026-XXXX) to view live dispatch status — no login required.</p>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="track-input" placeholder="Enter Order ID (e.g. SE-2026-4821)" style="flex: 1; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px;">
+                <button type="button" id="track-btn" class="btn btn-dark" style="width: auto; padding: 0 20px;">Track</button>
             </div>
-
-            <!-- Booking Form -->
-            <div class="card">
-                <h2><i class="fa-solid fa-gas-pump" style="color: #d32f2f;"></i> Book Gas Cylinder</h2>
-                
-                <div class="input-group">
-                    <label for="cust-name">Full Name / Business Name</label>
-                    <input type="text" id="cust-name" name="name" autocomplete="name" placeholder="Enter your full name or hotel name">
-                </div>
-
-                <div class="input-group">
-                    <label for="cust-address">Delivery Address & Landmark</label>
-                    <input type="text" id="cust-address" name="street-address" autocomplete="street-address" placeholder="Door No, Street, Landmark, Nelamangala (562123)">
-                </div>
-
-                <div class="input-group">
-                    <label for="cylinder-type">Cylinder Type</label>
-                    <select id="cylinder-type" name="cylinder-type">
-                        <option value="19.2kg Commercial VOT">19.2kg Commercial Cylinder (Go Gas / Power Gas / Bharat Gas)</option>
-                        <option value="33kg LOT Commercial">33kg LOT Commercial (Bakery / Catering / Manifold)</option>
-                        <option value="17kg Commercial">17kg Commercial / Composite Cylinder</option>
-                        <option value="15kg Commercial">15kg Commercial Cylinder</option>
-                        <option value="12kg Commercial">12kg Commercial / Elite Composite Cylinder</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <label for="cylinder-qty">Quantity (Cylinders)</label>
-                    <input type="number" id="cylinder-qty" name="quantity" value="1" min="1" max="50">
-                </div>
-
-                <button id="book-btn" class="btn" onclick="bookCylinder()">
-                    <i class="fa-solid fa-cart-shopping"></i> Book Cylinder Now
-                </button>
-            </div>
-
-            <!-- Dashboard / Order History -->
-            <div class="card">
-                <h2><i class="fa-solid fa-clock-rotate-left" style="color: #1565c0;"></i> My Orders</h2>
-                <div id="orders-list">
-                    <p style="color: #718096; font-size: 14px;">Loading orders from Firestore...</p>
-                </div>
-            </div>
-
+            <div id="track-result"></div>
         </div>
-
     </div>
 
-    <!-- 2. BOTTOM/FOOTER SECTION: SHIFTED FOR ADMIN & STAFF -->
     <footer>
-        <div style="max-width: 600px; margin: 0 auto 20px auto; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
-                <span style="font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;">
-                    <i class="fa-solid fa-lock" style="color: #64748b;"></i> Authorized Staff & Administration Portal
-                </span>
-                <span style="font-size: 10px; color: #94a3b8;">Restricted Staff Access</span>
-            </div>
-            
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                <!-- 1. Vitharakara Karyacharane & Delivery Desk -->
-                <a href="/#/distributor" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: #1e293b; transition: all 0.2s;">
-                    <i class="fa-solid fa-truck" style="color: #2563eb;"></i>
-                    <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Delivery Partner Desk</span>
-                </a>
-
-                <!-- 2. Admin Command Center -->
-                <a href="/#/admin" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: #1e293b; transition: all 0.2s;">
-                    <i class="fa-solid fa-shield-halved" style="color: #7c3aed;"></i>
-                    <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Admin Command Center</span>
-                </a>
-
-                <!-- 3. Adhikrutha Gmail & Invoices -->
-                <a href="/#/gmail" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: #1e293b; transition: all 0.2s;">
-                    <i class="fa-solid fa-envelope" style="color: #ea580c;"></i>
-                    <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Adhikrutha Gmail & Invoices</span>
-                </a>
-
-                <!-- 4. Adhikrutha AppSheet Form -->
-                <a href="/#/appsheet" style="text-decoration: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: #1e293b; transition: all 0.2s;">
-                    <i class="fa-solid fa-table" style="color: #059669;"></i>
-                    <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Adhikrutha AppSheet Form</span>
-                </a>
-            </div>
+        <p><strong>Sandhya Enterprises</strong> (Estd. 2010) • Proprietor: Ramakrishnaiah • GSTIN: 29CJXPR4809J1Z6 • UDYAM-KR-02-0049972</p>
+        <div class="links-row">
+            <a href="/">Main Website</a>
+            <a href="https://share.google/svvElU3xemJjKKKKv" target="_blank" rel="noopener noreferrer">Google Business Profile</a>
+            <a href="https://share.google/6tfs4zJ2i7vuEI4WM" target="_blank" rel="noopener noreferrer">Google Reviews</a>
+            <a href="https://wa.me/sandhya___enterprises" target="_blank" rel="noopener noreferrer">WhatsApp Business</a>
+            <a href="tel:7676398782">Rate Enquiry: +91 7676398782</a>
+            <a href="tel:8152889500">24/7 Helpline: +91 8152889500</a>
         </div>
-
-        <p>&copy; 2026 Sandhya Enterprises. Nelamangala, Bangalore Rural. All rights reserved.</p>
     </footer>
 
-    <!-- Firebase SDK Logic (Firebase v10 ES Modules) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { 
-            getAuth, 
-            RecaptchaVerifier, 
-            signInWithPhoneNumber, 
-            GoogleAuthProvider, 
-            signInWithPopup, 
-            signInWithEmailAndPassword,
-            createUserWithEmailAndPassword,
-            onAuthStateChanged, 
-            signOut 
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { 
-            getFirestore, 
-            collection, 
-            setDoc,
-            doc, 
-            getDocs 
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, setDoc, doc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Accurate Firebase Config for Sandhya Enterprises
         const firebaseConfig = {
             apiKey: "AIzaSyBxaJSh4iimptEJ5mvth9i04YgGGbHPQ54",
             authDomain: "project-13dfadf0-78c5-47ec-bca.firebaseapp.com",
@@ -542,280 +142,102 @@
             appId: "1:292601122357:web:d09c186a0957559d9fab7c"
         };
 
-        // Initialize Firebase App & Auth
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        
-        // Connect to provisioned Firestore database
         const db = getFirestore(app, "ai-studio-sandhyaenterpris-efdabc47-4fa6-4c34-8faf-05928dbba650");
 
-        // Global State & Verifier
-        window.confirmationResult = null;
-        window.recaptchaVerifier = null;
-
-        // Show feedback banner
         function showBanner(msg, type = 'success') {
             const b = document.getElementById('status-banner');
-            b.className = `alert-banner alert-${type}`;
-            b.innerHTML = msg;
+            b.className = `alert alert-${type}`;
+            b.textContent = msg;
             b.style.display = 'block';
-            setTimeout(() => { b.style.display = 'none'; }, 5000);
         }
 
-        // Auth State Observer
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                document.getElementById('auth-section').style.display = 'none';
-                document.getElementById('app-section').style.display = 'block';
-                document.getElementById('user-display').innerText = user.displayName || user.phoneNumber || user.email || "Customer";
-                
-                // Pre-fill name if user has displayName
-                if (user.displayName && !document.getElementById('cust-name').value) {
-                    document.getElementById('cust-name').value = user.displayName;
-                }
-                
-                loadOrders(user.uid);
-            } else {
-                document.getElementById('auth-section').style.display = 'block';
-                document.getElementById('app-section').style.display = 'none';
-            }
-        });
-
-        // Switch Auth Tabs
-        window.switchAuthTab = function(type) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            if (type === 'phone') {
-                document.getElementById('phone-form').style.display = 'block';
-                document.getElementById('email-form').style.display = 'none';
-                document.getElementById('tab-phone-btn').classList.add('active');
-                initRecaptcha();
-            } else {
-                document.getElementById('phone-form').style.display = 'none';
-                document.getElementById('email-form').style.display = 'block';
-                document.getElementById('tab-email-btn').classList.add('active');
-            }
-        };
-
-        // Recaptcha Verifier Initialization
-        function initRecaptcha() {
-            if (!window.recaptchaVerifier) {
-                try {
-                    window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { 
-                        size: 'normal',
-                        callback: () => console.log('reCAPTCHA resolved')
-                    });
-                    window.recaptchaVerifier.render();
-                } catch(e) {
-                    console.warn("Recaptcha init:", e);
-                }
-            }
-        }
-
-        // Send OTP
-        window.sendOTP = function() {
-            const phone = document.getElementById('phone-number').value.trim();
-            const btn = document.getElementById('send-otp-btn');
-            
-            if (!phone || phone.length < 10) {
-                showBanner("Please enter a valid mobile number with country code (e.g. +91 8073407706)", "error");
-                return;
-            }
-
-            initRecaptcha();
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending OTP...';
-
-            signInWithPhoneNumber(auth, phone, window.recaptchaVerifier)
-                .then(res => {
-                    window.confirmationResult = res;
-                    document.getElementById('otp-group').style.display = 'block';
-                    showBanner("OTP Sent Successfully! Please check your SMS inbox.", "success");
-                })
-                .catch(err => {
-                    showBanner("Error sending OTP: " + err.message, "error");
-                    if (window.recaptchaVerifier) {
-                        window.recaptchaVerifier.clear();
-                        window.recaptchaVerifier = null;
-                    }
-                })
-                .finally(() => {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send OTP';
-                });
-        };
-
-        // Verify OTP
-        window.verifyOTP = function() {
-            const code = document.getElementById('otp-input').value.trim();
-            if (!code || code.length !== 6) {
-                showBanner("Please enter the 6-digit OTP code received on your phone.", "error");
-                return;
-            }
-
-            if (!window.confirmationResult) {
-                showBanner("Please send OTP first.", "error");
-                return;
-            }
-
-            window.confirmationResult.confirm(code)
-                .then(result => {
-                    showBanner(`Phone verified! Welcome ${result.user.phoneNumber}`, "success");
-                })
-                .catch(err => {
-                    showBanner("Invalid OTP. Please try again: " + err.message, "error");
-                });
-        };
-
-        // Email Login
-        window.loginEmail = async function() {
-            const email = document.getElementById('email-input').value.trim();
-            const pass = document.getElementById('password-input').value;
-            if (!email || !pass) {
-                showBanner("Please enter your email and password.", "error");
-                return;
-            }
-            try {
-                const cred = await signInWithEmailAndPassword(auth, email, pass);
-                showBanner(`Welcome back, ${cred.user.email}!`, "success");
-            } catch(e) {
-                showBanner("Login failed: " + e.message, "error");
-            }
-        };
-
-        // Email Registration
-        window.registerEmail = async function() {
-            const email = document.getElementById('email-input').value.trim();
-            const pass = document.getElementById('password-input').value;
-            if (!email || !pass || pass.length < 6) {
-                showBanner("Password must be at least 6 characters long.", "error");
-                return;
-            }
-            try {
-                const cred = await createUserWithEmailAndPassword(auth, email, pass);
-                showBanner(`Account created successfully for ${cred.user.email}!`, "success");
-            } catch(e) {
-                showBanner("Registration failed: " + e.message, "error");
-            }
-        };
-
-        // Google Login
-        window.loginGoogle = function() {
-            signInWithPopup(auth, new GoogleAuthProvider())
-                .then(res => {
-                    showBanner(`Signed in as ${res.user.displayName || res.user.email}!`, "success");
-                })
-                .catch(e => {
-                    showBanner("Google Sign-In Error: " + e.message, "error");
-                });
-        };
-
-        // Logout
-        window.logout = function() {
-            signOut(auth).then(() => {
-                showBanner("You have been logged out.", "success");
-            });
-        };
-
-        // Book Cylinder Function (Saves to Firestore collection 'orders')
-        window.bookCylinder = async function() {
+        document.getElementById('booking-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
             const name = document.getElementById('cust-name').value.trim();
-            const address = document.getElementById('cust-address').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const brand = document.getElementById('gas-brand').value;
             const type = document.getElementById('cylinder-type').value;
             const qty = parseInt(document.getElementById('cylinder-qty').value, 10) || 1;
+            const address = document.getElementById('cust-address').value.trim();
             const btn = document.getElementById('book-btn');
-
-            if (!name || !address) {
-                showBanner("Please fill in your name and delivery address.", "error");
-                return;
-            }
 
             const randomId = Math.floor(1000 + Math.random() * 9000);
             const orderId = `SE-ORD-${Date.now()}-${randomId}`;
             const orderNumber = `SE-2026-${randomId}`;
 
-            // Prepare document payload compliant with Firestore security rules
             const payload = {
                 id: orderId,
-                orderNumber: orderNumber,
-                customerId: auth.currentUser.uid,
+                orderNumber,
                 customerName: name,
                 businessName: name,
                 contactPerson: name,
-                phone: auth.currentUser.phoneNumber || auth.currentUser.email || "Registered Client",
-                brand: type,
+                phone,
+                brand: `${brand} - ${type}`,
                 cylinderType: type,
                 quantity: qty,
                 deliveryArea: address,
-                status: "pending", // Lowercase status as required by rules
+                status: 'pending',
                 createdAt: new Date().toISOString()
             };
 
             try {
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Placing Order...';
-
-                // Save to Firestore 'orders' collection
-                await setDoc(doc(db, "orders", orderId), payload);
-
-                showBanner(`🎉 Order Placed Successfully! Order #${orderNumber} for ${qty}x ${type} is recorded.`, "success");
-                
-                // Clear address and reload list
-                document.getElementById('cust-address').value = "";
-                loadOrders(auth.currentUser.uid);
-            } catch(e) {
-                console.error("Order error:", e);
-                showBanner("Error placing order: " + e.message, "error");
+                btn.textContent = 'Submitting Booking...';
+                await setDoc(doc(db, 'orders', orderId), payload);
+                fetch('/api/orders/notify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
+                showBanner(`Order confirmed! Your Order ID is ${orderNumber}. Save this ID to track delivery.`, 'success');
+                document.getElementById('track-input').value = orderNumber;
+                document.getElementById('booking-form').reset();
+            } catch (err) {
+                showBanner('Booking error: ' + err.message, 'error');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> Book Now';
+                btn.textContent = 'Confirm Cylinder Booking';
             }
-        };
+        });
 
-        // Load User Orders from Firestore
-        async function loadOrders(userId) {
-            const listDiv = document.getElementById('orders-list');
+        document.getElementById('track-btn').addEventListener('click', async () => {
+            const queryId = document.getElementById('track-input').value.trim().toLowerCase();
+            const resultEl = document.getElementById('track-result');
+            if (!queryId) {
+                resultEl.innerHTML = '<p style="color:#991b1b;font-size:13px;margin-top:10px;">Please enter a valid Order ID.</p>';
+                return;
+            }
+            resultEl.innerHTML = '<p style="color:#475569;font-size:13px;margin-top:10px;">Looking up order...</p>';
             try {
-                const querySnapshot = await getDocs(collection(db, "orders"));
-                
-                const orders = [];
-                querySnapshot.forEach((docSnap) => {
+                const snap = await getDocs(collection(db, 'orders'));
+                let found = null;
+                snap.forEach((docSnap) => {
                     const data = docSnap.data();
-                    if (data.customerId === userId || data.userId === userId || !data.customerId) {
-                        orders.push({ id: docSnap.id, ...data });
+                    if ((data.orderNumber || '').toLowerCase() === queryId || docSnap.id.toLowerCase() === queryId) {
+                        found = { id: docSnap.id, ...data };
                     }
                 });
-
-                orders.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-
-                if (orders.length === 0) {
-                    listDiv.innerHTML = "<p style='color:#718096; font-size:14px; padding:10px 0;'>No previous orders found. Book your first cylinder above!</p>";
+                if (!found) {
+                    resultEl.innerHTML = '<p style="color:#991b1b;font-size:13px;margin-top:10px;">No order found for that Order ID.</p>';
                     return;
                 }
-
-                listDiv.innerHTML = orders.map(data => {
-                    const st = (data.status || 'pending').toLowerCase();
-                    const statusClass = `status-${st}`;
-                    const formattedDate = data.createdAt ? new Date(data.createdAt).toLocaleDateString() : (data.date || 'Recent');
-
-                    return `
-                        <div class="order-card">
-                            <div class="order-header">
-                                <span class="order-title">${data.brand || data.cylinderType} &times; ${data.quantity}</span>
-                                <span class="order-status ${statusClass}">${data.status || 'pending'}</span>
-                            </div>
-                            <div class="order-meta">
-                                <strong>Order #:</strong> ${data.orderNumber || data.id}<br>
-                                <strong>Address:</strong> ${data.deliveryArea || data.address || 'Nelamangala'}<br>
-                                <small style="color: #a0aec0;">Booked on: ${formattedDate}</small>
-                            </div>
+                resultEl.innerHTML = `
+                    <div class="order-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                            <strong>${found.orderNumber || found.id}</strong>
+                            <span class="status-pill">${found.status || 'pending'}</span>
                         </div>
-                    `;
-                }).join('');
-            } catch(e) {
-                console.error("Fetch orders error:", e);
-                listDiv.innerHTML = `<p style="color:#d32f2f; font-size:13px;">Could not load orders: ${e.message}</p>`;
+                        <div style="font-size:13px;color:#334155;">
+                            <strong>Product:</strong> ${found.brand || found.cylinderType} &times; ${found.quantity}<br>
+                            <strong>Area:</strong> ${found.deliveryArea || 'Nelamangala'}
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                resultEl.innerHTML = `<p style="color:#991b1b;font-size:13px;margin-top:10px;">Lookup error: ${err.message}</p>`;
             }
-        }
+        });
     </script>
 </body>
 </html>

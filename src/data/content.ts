@@ -40,9 +40,10 @@ export const BUSINESS_INFO = {
     instagram: 'https://www.instagram.com/sandhya___enterprises?igsh=MW1oMzlxNXhkazBwZQ%3D%3D',
     facebook: 'https://www.facebook.com/people/Bharat-Gas-KA-52/61572941177893/',
     google: 'https://share.google/svvElU3xemJjKKKKv',
+    googleReviews: 'https://share.google/6tfs4zJ2i7vuEI4WM',
     youtube: 'https://youtube.com/@sandhyaenterprisesgas?si=YsVge90A37ikC66i',
     whatsappBusiness: 'https://wa.me/sandhya___enterprises',
-    indiamart: 'https://www.indiamart.com/sandhyaenterprises-241256462/photos.html?srsltid=AfmBOornLz5WkgQeJqX3qw5u_UJ30Zi-eM1mPLBTSMCRlR7S_TaM-9FJ',
+    indiamart: 'https://www.indiamart.com/sandhyaenterprises-241256462/photos.html',
     linktree: 'https://share.google/ZYNTVB5Zjy7BaqBil'
   }
 };

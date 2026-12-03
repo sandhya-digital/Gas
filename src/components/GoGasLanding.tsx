@@ -243,15 +243,13 @@ export const GoGasLanding: React.FC<GoGasLandingProps> = ({ lang, onOpenInquiry 
                 </div>
 
                 <div className="pt-2">
-                  <a
-                    href="https://forms.gle/msHNBSBVB9xy2T787"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to="/booking"
                     className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
                   >
-                    <span>Instant Google Form Order</span>
+                    <span>{lang === 'kn' ? 'ತಕ್ಷಣ ಆನ್‌ಲೈನ್ ಬುಕ್ ಮಾಡಿ (ಲಾಗಿನ್ ಇಲ್ಲ)' : 'Instant Online Booking (No Login)'}</span>
                     <ArrowRight className="w-4 h-4" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
