@@ -88,7 +88,7 @@ export default defineConfig(() => {
     : 'mq2CSZgr-vlXBFP1';
 
   return {
-    base: '/562123/',
+    base: '/Gas/',
     define: {
       'process.env.EMAILJS_SERVICE_ID': JSON.stringify(serviceId),
       'process.env.EMAILJS_TEMPLATE_ID': JSON.stringify(templateId),
@@ -105,7 +105,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['favicon.png', 'apple-touch-icon.png', 'icon.svg'],
         manifest: {
-          id: '/562123/',
+          id: '/Gas/',
           name: 'Sandhya Enterprises - Commercial LPG Gas Agency',
           short_name: 'Sandhya LPG',
           description: 'Official Commercial LPG Gas Agency, Manifold Pipeline & Bulk Fuel Supply in Nelamangala, Dobbaspet & Tumkur',
@@ -113,8 +113,8 @@ export default defineConfig(() => {
           background_color: '#0f172a',
           display: 'standalone',
           orientation: 'portrait-primary',
-          start_url: '/562123/',
-          scope: '/562123/',
+          start_url: '/Gas/',
+          scope: '/Gas/',
           icons: [
             {
               src: 'pwa-192x192.png',
