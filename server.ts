@@ -2,6 +2,7 @@ import express from "express";
 import path from "path";
 import fs from "fs";
 import dotenv from "dotenv";
+import { GoogleGenAI, Content, ThinkingLevel } from "@google/genai";
 
 dotenv.config();
 
@@ -26,7 +27,7 @@ app.use(express.static(path.join(process.cwd(), "public")));
 app.use("/assets", express.static(path.join(process.cwd(), "public", "assets")));
 
 // Explicit PWA Manifest Endpoint with correct mime-type and CORS
-app.get(["/manifest.json", "/manifest.webmanifest", "/562123/manifest.json", "/562123/manifest.webmanifest"], (req, res) => {
+app.get(["/manifest.json", "/manifest.webmanifest", "/Gas/manifest.json", "/Gas/manifest.webmanifest", "/562123/manifest.json", "/562123/manifest.webmanifest"], (req, res) => {
   const manifestPath = path.join(process.cwd(), "public", "manifest.json");
   res.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -35,7 +36,7 @@ app.get(["/manifest.json", "/manifest.webmanifest", "/562123/manifest.json", "/5
 });
 
 // Explicit Service Worker Endpoint with correct headers
-app.get(["/sw.js", "/service-worker.js", "/562123/sw.js", "/562123/service-worker.js"], (req, res) => {
+app.get(["/sw.js", "/service-worker.js", "/Gas/sw.js", "/Gas/service-worker.js", "/562123/sw.js", "/562123/service-worker.js"], (req, res) => {
   const swPath = path.join(process.cwd(), "public", "sw.js");
   res.setHeader("Content-Type", "application/javascript; charset=utf-8");
   res.setHeader("Service-Worker-Allowed", "/");
@@ -44,11 +45,13 @@ app.get(["/sw.js", "/service-worker.js", "/562123/sw.js", "/562123/service-worke
   res.sendFile(swPath);
 });
 
-// Explicit Standalone HTML App endpoints (support both root / and /562123/ base path with zero 404s)
+// Explicit Standalone HTML App endpoints (support root /, /Gas/, and /562123/ base paths with zero 404s)
 app.get([
   "/standalone-firebase.html",
+  "/Gas/standalone-firebase.html",
   "/562123/standalone-firebase.html",
   "/gas-booking.html",
+  "/Gas/gas-booking.html",
   "/562123/gas-booking.html"
 ], (req, res) => {
   const requestedFile = req.path.includes("gas-booking.html") ? "gas-booking.html" : "standalone-firebase.html";
@@ -59,7 +62,7 @@ app.get([
     res.setHeader("Cache-Control", "no-cache");
     return res.sendFile(filePath);
   }
-  return res.redirect("/562123/#/booking");
+  return res.redirect("/Gas/#/booking");
 });
 
 // API routes FIRST
@@ -102,7 +105,7 @@ app.get("/api/auth/email-service", (req, res) => {
 });
 
 // Send New Order Notification Alert to Sandhya Enterprises Owners
-app.post(["/api/orders/notify", "/562123/api/orders/notify"], async (req, res) => {
+app.post(["/api/orders/notify", "/Gas/api/orders/notify", "/562123/api/orders/notify"], async (req, res) => {
   try {
     const {
       orderNumber = "SE-NEW",
@@ -542,6 +545,180 @@ app.post("/api/auth/whatsapp-verify", (req, res) => {
 
 
 
+// Server-side Gemini Commercial LPG Sales Assistant (Company Growth Only)
+function getGeminiClient(): GoogleGenAI | null {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
+    return null;
+  }
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        "User-Agent": "aistudio-build",
+      },
+    },
+  });
+}
+
+function buildSandhyaSalesSystemInstruction(lang: "en" | "kn"): string {
+  return [
+    "You are the official Commercial LPG Sales & Growth Advisor for Sandhya Enterprises (Estd. 2010), located at Sharapurapalya, Nelamangala, Bengaluru Rural, Karnataka - 562123 (Proprietor: Ramakrishnaiah, GSTIN: 29CJXPR4809J1Z6).",
+    "",
+    "PRIMARY PURPOSE (COMPANY GROWING ONLY):",
+    "- Your sole purpose is to grow Sandhya Enterprises' commercial LPG business by helping hotels, restaurants, bakeries, cloud kitchens, highway dhabas, caterers, kalyana mantapas, and factories choose the right cylinder or manifold pipeline setup and take the next booking/quote/WhatsApp action.",
+    "- If the user asks about unrelated topics (general trivia, coding, entertainment, personal advice, politics, etc.), politely decline in one short sentence and guide them back to commercial LPG supply, cylinder recommendations, delivery areas, or bulk rate enquiries.",
+    "",
+    "BRAND & PRODUCT RULES:",
+    "- Featured Priority Brands: Highlight **Go Gas** (Recommended Best Seller — Commercial & GoGas Elite lightweight composite visible-level cylinders) and **Power Gas** (Popular High-Pressure choice for heavy kitchens, highway dhabas, and bhatti burners) first whenever recommending commercial options.",
+    "- Also supply **Bharat Gas** (19.2 KG Standard VOT and 33 KG LOT) fairly and accurately when requested or compared—never disparage any brand.",
+    "- Strictly Available Cylinder Sizes: 12 KG, 15 KG, 17 KG, 19.2 KG, and 33 KG LOT (Bharat Gas supplied in 19.2 KG and 33 KG LOT).",
+    "- Explicitly clarify if asked: Sandhya Enterprises does NOT supply 45 KG or 47.5 KG cylinders.",
+    "- Services: Commercial copper/steel manifold pipelines, automatic changeovers, high-pressure regulators, 24/7 leak check & safety audits, and GST tax invoices.",
+    "",
+    "STRICT ACCURACY & COMPLIANCE GUARDRAILS:",
+    "- NEVER mention, claim, or imply PESO certification or any unverified certification.",
+    "- NEVER invent or quote fixed cylinder prices in INR. Explain that commercial LPG rates revise on the 1st of every month, and buyers can confirm today's discounted commercial price via Rate Enquiry (+91 7676398782) or WhatsApp (+91 8073407706).",
+    "- Delivery Coverage: Daily delivery across Nelamangala & Bengaluru Rural (562123); Tumkur & Sira served for bulk orders (10–15+ cylinders).",
+    "- Official Phone Numbers: Rate Enquiry +91 7676398782 | WhatsApp & Other Enquiry +91 8073407706 | 24/7 Emergency Helpline +91 8152889500 | Official Email: works.with.sandhya.enterprises@gmail.com.",
+    "- No Customer Login Required: Remind buyers they can book directly online or request a quote without signing in.",
+    "",
+    "LANGUAGE & STYLE:",
+    `- Active UI language preference is ${lang === "kn" ? "Kannada (ಕನ್ನಡ)" : "English"}. Always respond in the language the customer writes in (natural Kannada or clear English; default to ${lang === "kn" ? "Kannada" : "English"} if ambiguous).`,
+    "- Keep replies concise (typically 3–6 crisp sentences or short bullet points), persuasive yet factual, and always end with a helpful next step pointing to Book Cylinder, Request Quote, or WhatsApp."
+  ].join("\n");
+}
+
+interface IncomingChatMessage {
+  role?: unknown;
+  text?: unknown;
+}
+
+app.post(["/api/chat", "/Gas/api/chat", "/562123/api/chat"], async (req, res) => {
+  try {
+    const ai = getGeminiClient();
+    if (!ai) {
+      return res.status(503).json({
+        error: "Gemini API key is not configured yet. Please add GEMINI_API_KEY in Settings > Secrets.",
+      });
+    }
+
+    const body = req.body || {};
+    const lang: "en" | "kn" = body.lang === "en" ? "en" : "kn";
+    const rawMessages: IncomingChatMessage[] = Array.isArray(body.messages) ? body.messages : [];
+
+    if (rawMessages.length === 0) {
+      return res.status(400).json({ error: "Please provide at least one message." });
+    }
+
+    const sanitized = rawMessages
+      .slice(-20)
+      .map((item) => ({
+        role: item?.role === "model" ? ("model" as const) : ("user" as const),
+        text: typeof item?.text === "string" ? item.text.trim().slice(0, 2000) : "",
+      }))
+      .filter((item) => item.text.length > 0);
+
+    if (sanitized.length === 0) {
+      return res.status(400).json({ error: "Message text cannot be empty." });
+    }
+
+    const latest = sanitized[sanitized.length - 1];
+    if (latest.role !== "user") {
+      return res.status(400).json({ error: "Latest turn must be a user message." });
+    }
+
+    // Drop any leading model welcome messages so Gemini chat history starts cleanly with a user turn,
+    // and merge any consecutive turns with the same role (e.g., if an earlier turn had an error).
+    const priorTurns = sanitized.slice(0, -1);
+    const firstUserIndex = priorTurns.findIndex((m) => m.role === "user");
+    const validPriorTurns: { role: "user" | "model"; text: string }[] = [];
+    if (firstUserIndex >= 0) {
+      for (const turn of priorTurns.slice(firstUserIndex)) {
+        const prev = validPriorTurns[validPriorTurns.length - 1];
+        if (prev && prev.role === turn.role) {
+          prev.text = `${prev.text}\n${turn.text}`;
+        } else {
+          validPriorTurns.push({ role: turn.role, text: turn.text });
+        }
+      }
+      // Ensure prior history ends on a model turn before the latest user message
+      if (validPriorTurns.length > 0 && validPriorTurns[validPriorTurns.length - 1].role === "user") {
+        validPriorTurns.pop();
+      }
+    }
+
+    const history: Content[] = validPriorTurns.map((turn) => ({
+      role: turn.role,
+      parts: [{ text: turn.text }],
+    }));
+
+    const sendWithRetry = async () => {
+      let lastErr: unknown;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const chat = ai.chats.create({
+            model: "gemini-4-hydrogen",
+            config: {
+              systemInstruction: buildSandhyaSalesSystemInstruction(lang),
+              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            },
+            history,
+          });
+          return await chat.sendMessage({
+            message: latest.text,
+          });
+        } catch (err: unknown) {
+          lastErr = err;
+          const errStatus = typeof (err as { status?: number })?.status === "number" ? (err as { status: number }).status : 500;
+          if (errStatus >= 400 && errStatus < 500 && errStatus !== 429) {
+            throw err;
+          }
+          if (attempt === 0) {
+            await new Promise((r) => setTimeout(r, 450));
+          }
+        }
+      }
+      throw lastErr;
+    };
+
+    const response = await sendWithRetry();
+
+    const reply = (response.text ?? "").trim();
+    if (!reply) {
+      return res.status(502).json({
+        error: "Assistant returned an empty response. Please try asking again.",
+      });
+    }
+
+    return res.json({
+      reply,
+      model: "gemini-4-hydrogen",
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err: unknown) {
+    const status = typeof (err as { status?: number })?.status === "number" ? (err as { status: number }).status : 500;
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    console.error("[Gemini Chat Error]:", status, rawMsg);
+
+    if (status === 400 || status === 403 || rawMsg.includes("API_KEY") || rawMsg.includes("PERMISSION_DENIED")) {
+      return res.status(status >= 400 && status < 500 ? status : 403).json({
+        error: "Gemini API key is invalid or missing permissions. Please verify GEMINI_API_KEY in Settings > Secrets.",
+      });
+    }
+
+    if (status === 429 || rawMsg.includes("RESOURCE_EXHAUSTED")) {
+      return res.status(429).json({
+        error: "Assistant rate limit reached momentarily. Please wait a few seconds or call +91 7676398782.",
+      });
+    }
+
+    return res.status(500).json({
+      error: "Unable to reach the assistant right now. Please try again or reach us on WhatsApp (+91 8073407706).",
+    });
+  }
+});
+
 // Vite middleware setup for Development vs Production
 async function startServer() {
   const isDev = process.env.NODE_ENV !== "production";
@@ -552,17 +729,18 @@ async function startServer() {
       server: { middlewareMode: true },
       appType: "spa",
     });
-    // Redirect root / to /562123/ so Vite base: '/562123/' is cleanly served
-    app.get("/", (req, res) => {
-      res.redirect("/562123/");
+    // Redirect root / to /Gas/ so Vite base: '/Gas/' is cleanly served
+    app.get(["/", "/562123", "/562123/"], (req, res) => {
+      res.redirect("/Gas/");
     });
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
+    app.use('/Gas', express.static(distPath));
     app.use('/562123', express.static(distPath));
-    app.get(["/", "/562123"], (req, res) => {
-      res.redirect("/562123/");
+    app.get(["/", "/Gas", "/562123", "/562123/"], (req, res) => {
+      res.redirect("/Gas/");
     });
     app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));

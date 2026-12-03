@@ -27,6 +27,7 @@ import { HomeTrustStrip } from './components/HomeTrustStrip';
 import { Footer } from './components/Footer';
 import { RateInquiryModal } from './components/RateInquiryModal';
 import { FloatingActions } from './components/FloatingActions';
+import { SalesAssistantChat } from './components/SalesAssistantChat';
 import { CylinderBookingPage } from './components/CylinderBookingPage';
 import { TrackOrderPage } from './components/TrackOrderPage';
 import { FirebaseCylinderBookingApp } from './components/FirebaseCylinderBookingApp';
@@ -52,6 +53,7 @@ function MainAppLayout() {
 
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
   const [selectedBrandForModal, setSelectedBrandForModal] = useState<string | undefined>();
+  const [chatOpen, setChatOpen] = useState(false);
 
   const navigate = useNavigate();
 
@@ -235,7 +237,21 @@ function MainAppLayout() {
 
       <Footer lang={lang} onOpenInquiryModal={() => handleOpenInquiry()} />
 
-      <FloatingActions lang={lang} onOpenInquiryModal={() => handleOpenInquiry()} />
+      <FloatingActions
+        lang={lang}
+        onOpenInquiryModal={() => handleOpenInquiry()}
+        chatOpen={chatOpen}
+        onToggleChat={() => setChatOpen((prev) => !prev)}
+      />
+
+      <SalesAssistantChat
+        isOpen={chatOpen}
+        onClose={() => setChatOpen(false)}
+        lang={lang}
+        onNavigateBooking={() => navigate('/booking')}
+        onNavigateCalculator={() => navigate('/calculator')}
+        onOpenInquiryModal={() => handleOpenInquiry()}
+      />
 
       <RateInquiryModal
         isOpen={inquiryModalOpen}
