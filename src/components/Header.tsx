@@ -114,53 +114,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-      {/* Corporate Micro Bar */}
-      <div className="bg-slate-900 text-slate-300 text-[11px] py-1.5 px-4 hidden md:block">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-3 flex-shrink-0">
-            <span className="flex items-center gap-1.5 text-amber-400 font-bold tracking-wide text-[11px]">
-              <MapPin className="w-3 h-3 flex-shrink-0" />
-              <span>{lang === 'kn' ? 'ಶರಾಪುರಪಾಳ್ಯ, ನೆಲಮಂಗಲ - 562123' : 'Sharapurapalya, Nelamangala - 562123'}</span>
-            </span>
-            <span className="text-slate-600">|</span>
-            <span className="text-slate-300 text-[11px]">
-              {lang === 'kn' ? `ಮಾಲೀಕರು: ${BUSINESS_INFO.proprietorKn}` : `Proprietor: ${BUSINESS_INFO.proprietor}`}
-            </span>
-            <span className="text-slate-600 hidden lg:inline">|</span>
-            <span className="text-slate-300 text-[10px] hidden lg:inline font-mono">
-              GSTIN: <strong className="text-white font-bold">{BUSINESS_INFO.gstin}</strong>
-            </span>
-            <span className="text-slate-600 hidden xl:inline">|</span>
-            <span className="text-slate-300 text-[10px] hidden xl:inline font-mono">
-              UDYAM: <strong className="text-white font-bold">{BUSINESS_INFO.udyam}</strong>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 text-[11px] flex-shrink-0">
-            <a
-              href={`tel:${BUSINESS_INFO.phoneRateEnquiry}`}
-              className="text-orange-400 hover:text-white font-bold tracking-wide transition-colors"
-            >
-              {lang === 'kn' ? 'ದರ ವಿಚಾರಣೆ:' : 'Rate Enquiry:'} +91 {BUSINESS_INFO.phoneRateEnquiry}
-            </a>
-            <span className="text-slate-600">|</span>
-            <a
-              href={`tel:${BUSINESS_INFO.phoneHelpline}`}
-              className="text-white hover:text-orange-400 font-bold tracking-wide transition-colors"
-            >
-              24/7: +91 {BUSINESS_INFO.phoneHelpline}
-            </a>
-            <span className="text-slate-600 hidden lg:inline">|</span>
-            <a
-              href={`mailto:${BUSINESS_INFO.emailOfficial}`}
-              className="text-slate-300 hover:text-white transition-colors hidden lg:inline"
-            >
-              {BUSINESS_INFO.emailOfficial}
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Main Single-Row Corporate Navbar */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-18 gap-3">

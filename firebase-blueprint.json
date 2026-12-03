@@ -40,6 +40,10 @@
         "createdAt": {
           "type": "string",
           "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
         }
       },
       "required": ["id", "brand", "quantity", "location", "status", "createdAt"]
@@ -61,6 +65,10 @@
         "customerId": {
           "type": "string",
           "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 150
         },
         "businessName": {
           "type": "string",
@@ -114,6 +122,10 @@
         "createdAt": {
           "type": "string",
           "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
         }
       },
       "required": ["id", "orderNumber", "brand", "quantity", "deliveryArea", "status", "createdAt"]
@@ -155,6 +167,10 @@
         "appliedAt": {
           "type": "string",
           "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 64
         }
       },
       "required": ["id", "name", "phone", "area", "workType", "status", "appliedAt"]
@@ -167,7 +183,7 @@
         "bharat19kgApprox": {
           "type": "number"
         },
-        "bharat47kgApprox": {
+        "bharat33kgLotApprox": {
           "type": "number"
         },
         "gogasApprox": {
@@ -178,7 +194,7 @@
           "maxLength": 64
         }
       },
-      "required": ["bharat19kgApprox", "bharat47kgApprox", "gogasApprox", "lastUpdated"]
+      "required": ["bharat19kgApprox", "bharat33kgLotApprox", "gogasApprox", "lastUpdated"]
     },
     "userProfile": {
       "title": "User Profile",
@@ -230,12 +246,30 @@
       "description": "One-time passcode and verification token for official email authentication",
       "type": "object",
       "properties": {
-        "email": { "type": "string" },
-        "otp": { "type": "string", "maxLength": 6 },
-        "role": { "type": "string" },
-        "purpose": { "type": "string" },
-        "expiresAt": { "type": "string" },
-        "createdAt": { "type": "string" }
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "otp": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "purpose": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "expiresAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64
+        }
       },
       "required": ["email", "otp", "role", "expiresAt", "createdAt"]
     }

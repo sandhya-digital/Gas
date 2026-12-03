@@ -32,6 +32,7 @@ import {
   setCustomAdminKey
 } from '../config/adminSecurity';
 import { BUSINESS_INFO } from '../data/content';
+import { formatSafeDateTime } from '../utils/date';
 
 interface AdminOrdersDeskProps {
   lang: Language;
@@ -554,14 +555,7 @@ export const AdminOrdersDesk: React.FC<AdminOrdersDeskProps> = ({ lang }) => {
                             </span>
                             <span className="text-[11px] text-slate-500 flex items-center gap-1">
                               <Clock className="w-3.5 h-3.5" />
-                              {order.createdAt
-                                ? new Date(order.createdAt).toLocaleString('en-IN', {
-                                    day: 'numeric',
-                                    month: 'short',
-                                    hour: '2-digit',
-                                    minute: '2-digit'
-                                  })
-                                : 'Recent'}
+                              {formatSafeDateTime(order.createdAt)}
                             </span>
                           </div>
 

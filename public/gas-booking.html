@@ -6,7 +6,7 @@
     <title>Sandhya Enterprises - Commercial LPG Booking & Order Tracking</title>
     <meta property="og:title" content="Sandhya Enterprises - Commercial LPG Gas Agency" />
     <meta property="og:description" content="Sandhya Enterprises: Authorized Go Gas, Power Gas & Bharat Gas commercial LPG supplier (12kg, 15kg, 17kg, 19.2kg, 33kg LOT) in Nelamangala." />
-    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta property="og:image" content="./pwa-512x512.png" />
     <meta name="theme-color" content="#0f172a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,7 +120,7 @@
     <footer>
         <p><strong>Sandhya Enterprises</strong> (Estd. 2010) • Proprietor: Ramakrishnaiah • GSTIN: 29CJXPR4809J1Z6 • UDYAM-KR-02-0049972</p>
         <div class="links-row">
-            <a href="/">Main Website</a>
+            <a href="./">Main Website</a>
             <a href="https://share.google/svvElU3xemJjKKKKv" target="_blank" rel="noopener noreferrer">Google Business Profile</a>
             <a href="https://share.google/6tfs4zJ2i7vuEI4WM" target="_blank" rel="noopener noreferrer">Google Reviews</a>
             <a href="https://wa.me/sandhya___enterprises" target="_blank" rel="noopener noreferrer">WhatsApp Business</a>
@@ -185,7 +185,7 @@
                 btn.disabled = true;
                 btn.textContent = 'Submitting Booking...';
                 await setDoc(doc(db, 'orders', orderId), payload);
-                fetch('/api/orders/notify', {
+                fetch('./api/orders/notify', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)

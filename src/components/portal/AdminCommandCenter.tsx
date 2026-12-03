@@ -104,7 +104,7 @@ export const AdminCommandCenter: React.FC<AdminCommandCenterProps> = ({ lang }) 
 
   // Rates State
   const [bharat19Rate, setBharat19Rate] = useState(storeState.dailyRateNotice.bharat19kgApprox);
-  const [bharat47Rate, setBharat47Rate] = useState(storeState.dailyRateNotice.bharat47kgApprox);
+  const [bharat33Rate, setBharat33Rate] = useState(storeState.dailyRateNotice.bharat33kgLotApprox);
   const [rateSavedMsg, setRateSavedMsg] = useState(false);
 
   useEffect(() => {

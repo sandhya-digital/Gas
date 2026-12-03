@@ -225,9 +225,15 @@ export const CylinderShowcase3D: React.FC<CylinderShowcase3DProps> = ({ lang }) 
   const [webglError, setWebglError] = useState<boolean>(false);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const cylinderRootRef = useRef<THREE.Group | null>(null);
+  const cylinderDisposablesRef = useRef<{ dispose: () => void }[]>([]);
+  const rimLightRef = useRef<THREE.DirectionalLight | null>(null);
+  const ringMatRef = useRef<THREE.MeshBasicMaterial | null>(null);
   const autoRotateRef = useRef<boolean>(true);
+  const [sceneReady, setSceneReady] = useState<boolean>(false);
 
   const brandCfg = BRANDS[selectedBrand];
   const variantCfg = VARIANTS.find((v) => v.id === selectedVariant) || VARIANTS[3];
@@ -254,6 +260,7 @@ export const CylinderShowcase3D: React.FC<CylinderShowcase3DProps> = ({ lang }) 
     }
   };
 
+  // Initialize a single persistent WebGL stage once on mount
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -279,9 +286,10 @@ export const CylinderShowcase3D: React.FC<CylinderShowcase3DProps> = ({ lang }) 
       return;
     }
 
-    const disposables: { dispose: () => void }[] = [];
-    const registerDisposable = <T extends { dispose: () => void }>(item: T): T => {
-      disposables.push(item);
+    rendererRef.current = renderer;
+    const stageDisposables: { dispose: () => void }[] = [];
+    const registerStage = <T extends { dispose: () => void }>(item: T): T => {
+      stageDisposables.push(item);
       return item;
     };
 
@@ -301,14 +309,18 @@ export const CylinderShowcase3D: React.FC<CylinderShowcase3DProps> = ({ lang }) 
       e.preventDefault();
       setWebglError(true);
     };
+    const handleContextRestored = () => {
+      setWebglError(false);
+    };
     renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
+    renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
 
     const scene = new THREE.Scene();
 
     // Environment map via PMREM + RoomEnvironment for realistic metallic brass & painted steel reflections
-    const pmremGenerator = registerDisposable(new THREE.PMREMGenerator(renderer));
-    const roomEnv = registerDisposable(new RoomEnvironment());
-    const envTarget = registerDisposable(pmremGenerator.fromScene(roomEnv, 0.04));
+    const pmremGenerator = registerStage(new THREE.PMREMGenerator(renderer));
+    const roomEnv = registerStage(new RoomEnvironment());
+    const envTarget = registerStage(pmremGenerator.fromScene(roomEnv, 0.04));
     scene.environment = envTarget.texture;
     scene.environmentIntensity = 0.72;
 
@@ -316,7 +328,7 @@ export const CylinderShowcase3D: React.FC<CylinderShowcase3DProps> = ({ lang }) 
     camera.position.set(2.9, 2.2, 4.3);
     cameraRef.current = camera;
 
-    const controls = registerDisposable(new OrbitControls(camera, renderer.domElement));
+    const controls = registerStage(new OrbitControls(camera, renderer.domElement));
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.enablePan = false;
@@ -340,15 +352,16 @@ export const CylinderShowcase3D: React.FC<CylinderShowcase3DProps> = ({ lang }) 
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(brandCfg.accentHex, 1.35);
+    const rimLight = new THREE.DirectionalLight(BRANDS['go-gas'].accentHex, 1.35);
     rimLight.position.set(-4.5, 3.2, -3.5);
     scene.add(rimLight);
+    rimLightRef.current = rimLight;
 
     // Stage Pedestal Disc & Contact Shadow
     const stageGroup = new THREE.Group();
-    const shadowTex = registerDisposable(createContactShadowTexture());
-    const shadowGeo = registerDisposable(new THREE.PlaneGeometry(3.2, 3.2));
-    const shadowMat = registerDisposable(
+    const shadowTex = registerStage(createContactShadowTexture());
+    const shadowGeo = registerStage(new THREE.PlaneGeometry(3.2, 3.2));
+    const shadowMat = registerStage(
       new THREE.MeshBasicMaterial({
         map: shadowTex,
         transparent: true,
@@ -360,199 +373,26 @@ export const CylinderShowcase3D: React.FC<CylinderShowcase3DProps> = ({ lang }) 
     shadowMesh.position.y = 0.005;
     stageGroup.add(shadowMesh);
 
-    const ringGeo = registerDisposable(new THREE.RingGeometry(1.18, 1.24, 64));
-    const ringMat = registerDisposable(
+    const ringGeo = registerStage(new THREE.RingGeometry(1.18, 1.24, 64));
+    const ringMat = registerStage(
       new THREE.MeshBasicMaterial({
-        color: brandCfg.accentHex,
+        color: BRANDS['go-gas'].accentHex,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.45,
       })
     );
+    ringMatRef.current = ringMat;
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     ringMesh.rotation.x = -Math.PI / 2;
     ringMesh.position.y = 0.01;
     stageGroup.add(ringMesh);
     scene.add(stageGroup);
 
-    // Build Multi-Part Composite LPG Cylinder
     const cylinderRoot = new THREE.Group();
-    const r = variantCfg.radius;
-    const h = variantCfg.bodyHeight;
-    const footHeight = 0.18;
-    const domeHeight = r * 0.44;
-    const straightHeight = Math.max(0.75, h - domeHeight * 1.4);
-
-    // Lathe profile for steel pressure tank (bottom dome + straight cylinder + top dome + valve boss)
-    const lathePoints: THREE.Vector2[] = [];
-    // Bottom dome curve
-    for (let i = 0; i <= 10; i++) {
-      const t = (i / 10) * (Math.PI / 2);
-      const x = Math.sin(t) * r;
-      const y = footHeight + (1 - Math.cos(t)) * (domeHeight * 0.72);
-      lathePoints.push(new THREE.Vector2(x, y));
-    }
-    const straightStartY = footHeight + domeHeight * 0.72;
-    const straightEndY = straightStartY + straightHeight;
-    lathePoints.push(new THREE.Vector2(r, straightEndY));
-
-    // Top shoulder dome
-    for (let i = 0; i <= 12; i++) {
-      const t = (i / 12) * (Math.PI / 2);
-      const x = Math.cos(t) * r;
-      const y = straightEndY + Math.sin(t) * domeHeight;
-      if (x >= 0.14) {
-        lathePoints.push(new THREE.Vector2(x, y));
-      }
-    }
-    const tankTopY = straightEndY + domeHeight;
-    lathePoints.push(new THREE.Vector2(0.14, tankTopY));
-    lathePoints.push(new THREE.Vector2(0.14, tankTopY + 0.08));
-    lathePoints.push(new THREE.Vector2(0, tankTopY + 0.08));
-
-    const labelTex = registerDisposable(
-      createLabelTexture(brandCfg, variantCfg, renderer.capabilities.getMaxAnisotropy())
-    );
-
-    const tankGeo = registerDisposable(new THREE.LatheGeometry(lathePoints, 56));
-    const tankMat = registerDisposable(
-      new THREE.MeshStandardMaterial({
-        color: brandCfg.bodyHex,
-        roughness: selectedBrand === 'go-gas' && (selectedVariant === '12kg' || selectedVariant === '17kg') ? 0.24 : 0.34,
-        metalness: selectedBrand === 'go-gas' && (selectedVariant === '12kg' || selectedVariant === '17kg') ? 0.18 : 0.55,
-      })
-    );
-    const tankMesh = new THREE.Mesh(tankGeo, tankMat);
-    tankMesh.castShadow = true;
-    tankMesh.receiveShadow = true;
-    cylinderRoot.add(tankMesh);
-
-    // Cylindrical Brand Label Sleeve (curved around straight torso)
-    const labelGeo = registerDisposable(
-      new THREE.CylinderGeometry(r + 0.006, r + 0.006, straightHeight * 0.86, 56, 1, true)
-    );
-    const labelMat = registerDisposable(
-      new THREE.MeshStandardMaterial({
-        map: labelTex,
-        roughness: 0.38,
-        metalness: 0.25,
-      })
-    );
-    const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-    labelMesh.position.y = (straightStartY + straightEndY) / 2;
-    // Rotate so text faces front camera nicely
-    labelMesh.rotation.y = -Math.PI * 0.5;
-    cylinderRoot.add(labelMesh);
-
-    // Bottom Ventilated Foot Ring
-    const footGeo = registerDisposable(
-      new THREE.CylinderGeometry(r * 0.82, r * 0.88, footHeight + 0.08, 48, 1, true)
-    );
-    const darkMetalMat = registerDisposable(
-      new THREE.MeshStandardMaterial({
-        color: brandCfg.collarHex,
-        roughness: 0.42,
-        metalness: 0.65,
-        side: THREE.DoubleSide,
-      })
-    );
-    const footMesh = new THREE.Mesh(footGeo, darkMetalMat);
-    footMesh.position.y = (footHeight + 0.08) / 2;
-    footMesh.castShadow = true;
-    cylinderRoot.add(footMesh);
-
-    const footLipGeo = registerDisposable(new THREE.TorusGeometry(r * 0.88, 0.025, 12, 48));
-    const footLip = new THREE.Mesh(footLipGeo, darkMetalMat);
-    footLip.rotation.x = Math.PI / 2;
-    footLip.position.y = 0.025;
-    cylinderRoot.add(footLip);
-
-    // Top Protective Shroud / Guard Collar (3 curved industrial struts + top handle ring)
-    const collarRadius = r * 0.56;
-    const collarBaseY = tankTopY - domeHeight * 0.22;
-    const collarTopY = tankTopY + 0.34;
-    const collarRingGeo = registerDisposable(new THREE.TorusGeometry(collarRadius, 0.036, 14, 48));
-    const collarRing = new THREE.Mesh(collarRingGeo, darkMetalMat);
-    collarRing.rotation.x = Math.PI / 2;
-    collarRing.position.y = collarTopY;
-    collarRing.castShadow = true;
-    cylinderRoot.add(collarRing);
-
-    const strutGeo = registerDisposable(
-      new THREE.CylinderGeometry(0.038, 0.045, collarTopY - collarBaseY, 16)
-    );
-    for (let i = 0; i < 3; i++) {
-      const angle = (i * Math.PI * 2) / 3 + Math.PI / 6;
-      const strut = new THREE.Mesh(strutGeo, darkMetalMat);
-      strut.position.set(
-        Math.cos(angle) * collarRadius,
-        (collarBaseY + collarTopY) / 2,
-        Math.sin(angle) * collarRadius
-      );
-      strut.castShadow = true;
-      cylinderRoot.add(strut);
-    }
-
-    // Precision Brass Valve Assembly (VOT or Dual 33 KG LOT)
-    const brassMat = registerDisposable(
-      new THREE.MeshStandardMaterial({
-        color: 0xd97706,
-        roughness: 0.22,
-        metalness: 0.9,
-      })
-    );
-    const valveStemGeo = registerDisposable(new THREE.CylinderGeometry(0.055, 0.068, 0.16, 20));
-    const valveStem = new THREE.Mesh(valveStemGeo, brassMat);
-    valveStem.position.y = tankTopY + 0.14;
-    cylinderRoot.add(valveStem);
-
-    // Valve Outlet Nozzle
-    const nozzleGeo = registerDisposable(new THREE.CylinderGeometry(0.03, 0.03, 0.12, 16));
-    const nozzle = new THREE.Mesh(nozzleGeo, brassMat);
-    nozzle.rotation.z = Math.PI / 2;
-    nozzle.position.set(0.08, tankTopY + 0.16, 0);
-    cylinderRoot.add(nozzle);
-
-    // Valve Cap / LOT Dual Manifold indicator
-    if (variantCfg.valveType === 'LOT') {
-      const wheelMat = registerDisposable(
-        new THREE.MeshStandardMaterial({
-          color: 0xdc2626,
-          roughness: 0.35,
-          metalness: 0.4,
-        })
-      );
-      const wheelGeo = registerDisposable(new THREE.TorusGeometry(0.095, 0.018, 12, 24));
-      const wheel = new THREE.Mesh(wheelGeo, wheelMat);
-      wheel.rotation.x = Math.PI / 2;
-      wheel.position.y = tankTopY + 0.25;
-      cylinderRoot.add(wheel);
-
-      // Secondary vapour/liquid LOT port
-      const lotPort = new THREE.Mesh(nozzleGeo, brassMat);
-      lotPort.rotation.z = Math.PI / 2;
-      lotPort.position.set(-0.08, tankTopY + 0.17, 0);
-      cylinderRoot.add(lotPort);
-    } else {
-      const capMat = registerDisposable(
-        new THREE.MeshStandardMaterial({
-          color: brandCfg.accentHex,
-          roughness: 0.35,
-          metalness: 0.2,
-        })
-      );
-      const capGeo = registerDisposable(new THREE.CylinderGeometry(0.072, 0.078, 0.09, 24));
-      const cap = new THREE.Mesh(capGeo, capMat);
-      cap.position.y = tankTopY + 0.22;
-      cylinderRoot.add(cap);
-    }
-
-    // Center camera target cleanly on cylinder height
-    const midY = (collarTopY + 0.1) * 0.5;
-    controls.target.set(0, midY, 0);
-    controls.update();
-
+    cylinderRootRef.current = cylinderRoot;
     scene.add(cylinderRoot);
+    setSceneReady(true);
 
     // Animation loop
     let animId = 0;
@@ -577,22 +417,237 @@ export const CylinderShowcase3D: React.FC<CylinderShowcase3DProps> = ({ lang }) 
     ro.observe(container);
 
     return () => {
+      setSceneReady(false);
       cancelAnimationFrame(animId);
       ro.disconnect();
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
-      for (const item of disposables) {
+      renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
+
+      for (const item of cylinderDisposablesRef.current) {
         try {
           item.dispose();
         } catch {
           // Ignore already disposed objects
         }
       }
+      cylinderDisposablesRef.current = [];
+
+      for (const item of stageDisposables) {
+        try {
+          item.dispose();
+        } catch {
+          // Ignore already disposed objects
+        }
+      }
+
       renderer.dispose();
+      rendererRef.current = null;
+      cylinderRootRef.current = null;
+      controlsRef.current = null;
+      cameraRef.current = null;
+      rimLightRef.current = null;
+      ringMatRef.current = null;
+
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [selectedBrand, selectedVariant, brandCfg, variantCfg]);
+  }, []);
+
+  // Rebuild only the cylinder mesh group when brand or capacity changes
+  useEffect(() => {
+    const cylinderRoot = cylinderRootRef.current;
+    const renderer = rendererRef.current;
+    const controls = controlsRef.current;
+    if (!sceneReady || !cylinderRoot || !renderer || !controls) return;
+
+    // Dispose previous cylinder assets safely
+    for (const item of cylinderDisposablesRef.current) {
+      try {
+        item.dispose();
+      } catch {
+        // Ignore already disposed objects
+      }
+    }
+    cylinderDisposablesRef.current = [];
+    cylinderRoot.clear();
+
+    const registerCylinderDisposable = <T extends { dispose: () => void }>(item: T): T => {
+      cylinderDisposablesRef.current.push(item);
+      return item;
+    };
+
+    if (rimLightRef.current) {
+      rimLightRef.current.color.setHex(brandCfg.accentHex);
+    }
+    if (ringMatRef.current) {
+      ringMatRef.current.color.setHex(brandCfg.accentHex);
+    }
+
+    const r = variantCfg.radius;
+    const h = variantCfg.bodyHeight;
+    const footHeight = 0.18;
+    const domeHeight = r * 0.44;
+    const straightHeight = Math.max(0.75, h - domeHeight * 1.4);
+
+    // Lathe profile for steel pressure tank (bottom dome + straight cylinder + top dome + valve boss)
+    const lathePoints: THREE.Vector2[] = [];
+    for (let i = 0; i <= 10; i++) {
+      const t = (i / 10) * (Math.PI / 2);
+      const x = Math.sin(t) * r;
+      const y = footHeight + (1 - Math.cos(t)) * (domeHeight * 0.72);
+      lathePoints.push(new THREE.Vector2(x, y));
+    }
+    const straightStartY = footHeight + domeHeight * 0.72;
+    const straightEndY = straightStartY + straightHeight;
+    lathePoints.push(new THREE.Vector2(r, straightEndY));
+
+    for (let i = 0; i <= 12; i++) {
+      const t = (i / 12) * (Math.PI / 2);
+      const x = Math.cos(t) * r;
+      const y = straightEndY + Math.sin(t) * domeHeight;
+      if (x >= 0.14) {
+        lathePoints.push(new THREE.Vector2(x, y));
+      }
+    }
+    const tankTopY = straightEndY + domeHeight;
+    lathePoints.push(new THREE.Vector2(0.14, tankTopY));
+    lathePoints.push(new THREE.Vector2(0.14, tankTopY + 0.08));
+    lathePoints.push(new THREE.Vector2(0, tankTopY + 0.08));
+
+    const labelTex = registerCylinderDisposable(
+      createLabelTexture(brandCfg, variantCfg, renderer.capabilities.getMaxAnisotropy())
+    );
+
+    const tankGeo = registerCylinderDisposable(new THREE.LatheGeometry(lathePoints, 56));
+    const tankMat = registerCylinderDisposable(
+      new THREE.MeshStandardMaterial({
+        color: brandCfg.bodyHex,
+        roughness: selectedBrand === 'go-gas' && (selectedVariant === '12kg' || selectedVariant === '17kg') ? 0.24 : 0.34,
+        metalness: selectedBrand === 'go-gas' && (selectedVariant === '12kg' || selectedVariant === '17kg') ? 0.18 : 0.55,
+      })
+    );
+    const tankMesh = new THREE.Mesh(tankGeo, tankMat);
+    tankMesh.castShadow = true;
+    tankMesh.receiveShadow = true;
+    cylinderRoot.add(tankMesh);
+
+    const labelGeo = registerCylinderDisposable(
+      new THREE.CylinderGeometry(r + 0.006, r + 0.006, straightHeight * 0.86, 56, 1, true)
+    );
+    const labelMat = registerCylinderDisposable(
+      new THREE.MeshStandardMaterial({
+        map: labelTex,
+        roughness: 0.38,
+        metalness: 0.25,
+      })
+    );
+    const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+    labelMesh.position.y = (straightStartY + straightEndY) / 2;
+    labelMesh.rotation.y = -Math.PI * 0.5;
+    cylinderRoot.add(labelMesh);
+
+    const footGeo = registerCylinderDisposable(
+      new THREE.CylinderGeometry(r * 0.82, r * 0.88, footHeight + 0.08, 48, 1, true)
+    );
+    const darkMetalMat = registerCylinderDisposable(
+      new THREE.MeshStandardMaterial({
+        color: brandCfg.collarHex,
+        roughness: 0.42,
+        metalness: 0.65,
+        side: THREE.DoubleSide,
+      })
+    );
+    const footMesh = new THREE.Mesh(footGeo, darkMetalMat);
+    footMesh.position.y = (footHeight + 0.08) / 2;
+    footMesh.castShadow = true;
+    cylinderRoot.add(footMesh);
+
+    const footLipGeo = registerCylinderDisposable(new THREE.TorusGeometry(r * 0.88, 0.025, 12, 48));
+    const footLip = new THREE.Mesh(footLipGeo, darkMetalMat);
+    footLip.rotation.x = Math.PI / 2;
+    footLip.position.y = 0.025;
+    cylinderRoot.add(footLip);
+
+    const collarRadius = r * 0.56;
+    const collarBaseY = tankTopY - domeHeight * 0.22;
+    const collarTopY = tankTopY + 0.34;
+    const collarRingGeo = registerCylinderDisposable(new THREE.TorusGeometry(collarRadius, 0.036, 14, 48));
+    const collarRing = new THREE.Mesh(collarRingGeo, darkMetalMat);
+    collarRing.rotation.x = Math.PI / 2;
+    collarRing.position.y = collarTopY;
+    collarRing.castShadow = true;
+    cylinderRoot.add(collarRing);
+
+    const strutGeo = registerCylinderDisposable(
+      new THREE.CylinderGeometry(0.038, 0.045, collarTopY - collarBaseY, 16)
+    );
+    for (let i = 0; i < 3; i++) {
+      const angle = (i * Math.PI * 2) / 3 + Math.PI / 6;
+      const strut = new THREE.Mesh(strutGeo, darkMetalMat);
+      strut.position.set(
+        Math.cos(angle) * collarRadius,
+        (collarBaseY + collarTopY) / 2,
+        Math.sin(angle) * collarRadius
+      );
+      strut.castShadow = true;
+      cylinderRoot.add(strut);
+    }
+
+    const brassMat = registerCylinderDisposable(
+      new THREE.MeshStandardMaterial({
+        color: 0xd97706,
+        roughness: 0.22,
+        metalness: 0.9,
+      })
+    );
+    const valveStemGeo = registerCylinderDisposable(new THREE.CylinderGeometry(0.055, 0.068, 0.16, 20));
+    const valveStem = new THREE.Mesh(valveStemGeo, brassMat);
+    valveStem.position.y = tankTopY + 0.14;
+    cylinderRoot.add(valveStem);
+
+    const nozzleGeo = registerCylinderDisposable(new THREE.CylinderGeometry(0.03, 0.03, 0.12, 16));
+    const nozzle = new THREE.Mesh(nozzleGeo, brassMat);
+    nozzle.rotation.z = Math.PI / 2;
+    nozzle.position.set(0.08, tankTopY + 0.16, 0);
+    cylinderRoot.add(nozzle);
+
+    if (variantCfg.valveType === 'LOT') {
+      const wheelMat = registerCylinderDisposable(
+        new THREE.MeshStandardMaterial({
+          color: 0xdc2626,
+          roughness: 0.35,
+          metalness: 0.4,
+        })
+      );
+      const wheelGeo = registerCylinderDisposable(new THREE.TorusGeometry(0.095, 0.018, 12, 24));
+      const wheel = new THREE.Mesh(wheelGeo, wheelMat);
+      wheel.rotation.x = Math.PI / 2;
+      wheel.position.y = tankTopY + 0.25;
+      cylinderRoot.add(wheel);
+
+      const lotPort = new THREE.Mesh(nozzleGeo, brassMat);
+      lotPort.rotation.z = Math.PI / 2;
+      lotPort.position.set(-0.08, tankTopY + 0.17, 0);
+      cylinderRoot.add(lotPort);
+    } else {
+      const capMat = registerCylinderDisposable(
+        new THREE.MeshStandardMaterial({
+          color: brandCfg.accentHex,
+          roughness: 0.35,
+          metalness: 0.2,
+        })
+      );
+      const capGeo = registerCylinderDisposable(new THREE.CylinderGeometry(0.072, 0.078, 0.09, 24));
+      const cap = new THREE.Mesh(capGeo, capMat);
+      cap.position.y = tankTopY + 0.22;
+      cylinderRoot.add(cap);
+    }
+
+    const midY = (collarTopY + 0.1) * 0.5;
+    controls.target.set(0, midY, 0);
+    controls.update();
+  }, [sceneReady, selectedBrand, selectedVariant, brandCfg, variantCfg]);
 
   return (
     <section

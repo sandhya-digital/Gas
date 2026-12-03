@@ -109,7 +109,7 @@
   <footer>
     <p>Sandhya Enterprises (Estd. 2010) • Proprietor: Ramakrishnaiah • GSTIN: 29CJXPR4809J1Z6 • UDYAM-KR-02-0049972</p>
     <p style="margin-top:0.5rem;">
-      <a href="/">Home</a>
+      <a href="./">Home</a>
       <a href="https://share.google/svvElU3xemJjKKKKv" target="_blank" rel="noopener noreferrer">Google Business</a>
       <a href="https://share.google/6tfs4zJ2i7vuEI4WM" target="_blank" rel="noopener noreferrer">Google Reviews</a>
       <a href="https://wa.me/sandhya___enterprises" target="_blank" rel="noopener noreferrer">WhatsApp Business</a>
@@ -171,7 +171,7 @@
           createdAt: new Date().toISOString()
         };
         await setDoc(doc(db, 'orders', orderId), payload);
-        fetch('/api/orders/notify', {
+        fetch('./api/orders/notify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)

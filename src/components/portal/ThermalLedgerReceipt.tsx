@@ -25,17 +25,18 @@ interface ThermalLedgerReceiptProps {
 
 export const ThermalLedgerReceipt: React.FC<ThermalLedgerReceiptProps> = ({
   customer,
-  ledgers,
+  ledgers = [],
   lang,
   onClose,
   initialPaperSize = '80mm'
 }) => {
   const [paperSize, setPaperSize] = useState<'80mm' | '58mm'>(initialPaperSize);
   const [filterRange, setFilterRange] = useState<'all' | '5' | '10' | '30days'>('all');
+  const safeLedgers = React.useMemo(() => (Array.isArray(ledgers) ? ledgers : []), [ledgers]);
 
   // Filter ledgers based on range selection
   const filteredLedgers = React.useMemo(() => {
-    let list = [...ledgers];
+    let list = [...safeLedgers];
     if (filterRange === '5') {
       list = list.slice(-5);
     } else if (filterRange === '10') {
@@ -43,10 +44,13 @@ export const ThermalLedgerReceipt: React.FC<ThermalLedgerReceiptProps> = ({
     } else if (filterRange === '30days') {
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() - 30);
-      list = list.filter((e) => new Date(e.date) >= cutoff);
+      list = list.filter((e) => {
+        const d = new Date(e.date);
+        return !Number.isNaN(d.getTime()) && d >= cutoff;
+      });
     }
     return list;
-  }, [ledgers, filterRange]);
+  }, [safeLedgers, filterRange]);
 
   // Aggregate stats
   const totals = React.useMemo(() => {
@@ -159,7 +163,7 @@ export const ThermalLedgerReceipt: React.FC<ThermalLedgerReceiptProps> = ({
               onChange={(e) => setFilterRange(e.target.value as any)}
               className="px-2.5 py-1 bg-white border border-slate-300 rounded-md text-[11px] font-bold text-slate-800 focus:outline-none"
             >
-              <option value="all">All Entries ({ledgers.length})</option>
+              <option value="all">All Entries ({safeLedgers.length})</option>
               <option value="5">Last 5 Transactions</option>
               <option value="10">Last 10 Transactions</option>
               <option value="30days">Past 30 Days</option>
@@ -263,11 +267,11 @@ export const ThermalLedgerReceipt: React.FC<ThermalLedgerReceiptProps> = ({
             <div className="border border-black p-1.5 rounded-none bg-slate-50 print:bg-transparent space-y-1">
               <div className="flex justify-between items-center text-black font-black text-xs">
                 <span>OUTSTANDING DUE:</span>
-                <span>₹{customer.balanceAmount.toLocaleString()}</span>
+                <span>₹{(customer?.balanceAmount ?? 0).toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center text-black font-bold text-[10px]">
                 <span>EMPTY (MT) OWED:</span>
-                <span>{customer.emptyCylindersDue} Cylinders</span>
+                <span>{customer?.emptyCylindersDue ?? 0} Cylinders</span>
               </div>
             </div>
 
@@ -366,11 +370,11 @@ export const ThermalLedgerReceipt: React.FC<ThermalLedgerReceiptProps> = ({
             <div className="text-black space-y-0.5">
               <div className="flex justify-between font-black text-xs">
                 <span>CLOSING BALANCE:</span>
-                <span>₹{customer.balanceAmount.toLocaleString()}</span>
+                <span>₹{(customer?.balanceAmount ?? 0).toLocaleString()}</span>
               </div>
               <div className="flex justify-between font-bold text-[10px]">
                 <span>EMPTY (MT) OWED:</span>
-                <span>{customer.emptyCylindersDue} Cyl</span>
+                <span>{customer?.emptyCylindersDue ?? 0} Cyl</span>
               </div>
             </div>
 

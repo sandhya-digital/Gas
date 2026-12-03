@@ -26,7 +26,7 @@ export interface PortalState {
   isAdminAuth: boolean;
   dailyRateNotice: {
     bharat19kgApprox: number;
-    bharat47kgApprox: number;
+    bharat33kgLotApprox: number;
     gogasApprox: number;
     lastUpdated: string;
   };
@@ -284,12 +284,19 @@ class PortalStore {
           currentCustomerId: parsed.currentCustomerId !== undefined ? parsed.currentCustomerId : null,
           isDistributorAuth: parsed.isDistributorAuth || false,
           isAdminAuth: parsed.isAdminAuth || false,
-          dailyRateNotice: parsed.dailyRateNotice || {
-            bharat19kgApprox: 1920,
-            bharat47kgApprox: 4750,
-            gogasApprox: 1890,
-            lastUpdated: new Date().toLocaleDateString()
-          }
+          dailyRateNotice: parsed.dailyRateNotice
+            ? {
+                bharat19kgApprox: parsed.dailyRateNotice.bharat19kgApprox ?? 1920,
+                bharat33kgLotApprox: parsed.dailyRateNotice.bharat33kgLotApprox ?? 3300,
+                gogasApprox: parsed.dailyRateNotice.gogasApprox ?? 1890,
+                lastUpdated: parsed.dailyRateNotice.lastUpdated ?? new Date().toLocaleDateString()
+              }
+            : {
+                bharat19kgApprox: 1920,
+                bharat33kgLotApprox: 3300,
+                gogasApprox: 1890,
+                lastUpdated: new Date().toLocaleDateString()
+              }
         };
       }
     } catch {
@@ -319,7 +326,7 @@ class PortalStore {
       isAdminAuth: false, // Private management master verification required
       dailyRateNotice: {
         bharat19kgApprox: 1920,
-        bharat47kgApprox: 4750,
+        bharat33kgLotApprox: 3300,
         gogasApprox: 1890,
         lastUpdated: new Date().toLocaleDateString()
       }
@@ -335,9 +342,11 @@ class PortalStore {
     this.notify();
   }
 
-  public subscribe(listener: () => void) {
+  public subscribe(listener: () => void): () => void {
     this.listeners.add(listener);
-    return () => this.listeners.delete(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
   }
 
   private notify() {
@@ -789,7 +798,7 @@ class PortalStore {
       isAdminAuth: false,
       dailyRateNotice: {
         bharat19kgApprox: 1920,
-        bharat47kgApprox: 4750,
+        bharat33kgLotApprox: 3300,
         gogasApprox: 1890,
         lastUpdated: new Date().toLocaleDateString()
       }

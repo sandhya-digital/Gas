@@ -18,6 +18,7 @@ import { subscribeToOrderById } from '../lib/firebase';
 import { BUSINESS_INFO } from '../data/content';
 import { OfficialLogoWatermark } from './common/OfficialLogoWatermark';
 import { ThermalLedgerReceipt } from './portal/ThermalLedgerReceipt';
+import { formatSafeDate, formatSafeDateTime } from '../utils/date';
 
 interface TrackOrderPageProps {
   lang: Language;
@@ -307,13 +308,7 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({ lang }) => {
                   <span>•</span>
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                    {new Date(displayOrder.orderedAt).toLocaleString('en-IN', {
-                      day: 'numeric',
-                      month: 'short',
-                      year: 'numeric',
-                      hour: '2-digit',
-                      minute: '2-digit'
-                    })}
+                    {formatSafeDateTime(displayOrder.orderedAt)}
                   </span>
                   <span>•</span>
                   <span className="font-mono text-slate-300">+91 {displayOrder.phone}</span>
@@ -456,20 +451,35 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({ lang }) => {
         {showThermalReceipt && displayOrder && (
           <ThermalLedgerReceipt
             customer={{
-              id: displayOrder.customerId,
-              businessName: displayOrder.businessName,
-              contactPerson: displayOrder.customerName,
-              phone: displayOrder.phone,
+              id: displayOrder.customerId || 'direct',
+              businessName: displayOrder.businessName || displayOrder.customerName || 'Commercial Client',
+              contactPerson: displayOrder.customerName || 'Authorized Buyer',
+              phone: displayOrder.phone || BUSINESS_INFO.phoneRateEnquiry,
               businessType: 'Restaurant / Hotel',
-              area: displayOrder.area,
+              area: displayOrder.area || 'Nelamangala (562123)',
               pincode: '562123',
               preferredBrand: displayOrder.cylinderBrand as any,
-              balanceAmount: (displayOrder.totalAmount || 0) - (displayOrder.amountPaid || 0),
+              balanceAmount: Math.max(0, (displayOrder.totalAmount || 0) - (displayOrder.amountPaid || 0)),
               emptyCylindersDue: displayOrder.emptyCylindersPending || 0,
               createdAt: displayOrder.orderedAt
             }}
-            recentOrders={[displayOrder]}
-            recentLedger={[]}
+            ledgers={[
+              {
+                id: displayOrder.id,
+                customerId: displayOrder.customerId || 'direct',
+                date: formatSafeDate(displayOrder.orderedAt, new Date().toISOString().split('T')[0]),
+                type: 'delivery',
+                description: `${displayOrder.quantity}x ${displayOrder.cylinderBrand} (${displayOrder.cylinderType}) — #${displayOrder.orderNumber || displayOrder.id}`,
+                cylindersDelivered: displayOrder.quantity || 0,
+                emptyCollected: displayOrder.emptyCylindersReturned || 0,
+                amountBilled: displayOrder.totalAmount || 0,
+                amountPaid: displayOrder.amountPaid || 0,
+                balanceAfter: Math.max(0, (displayOrder.totalAmount || 0) - (displayOrder.amountPaid || 0)),
+                emptyBalanceAfter: displayOrder.emptyCylindersPending || 0,
+                paymentMode: displayOrder.paymentMode === 'online' ? 'online' : 'cash',
+                invoiceNo: displayOrder.orderNumber || displayOrder.id
+              }
+            ]}
             onClose={() => setShowThermalReceipt(false)}
             lang={lang}
           />

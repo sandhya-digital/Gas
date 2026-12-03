@@ -922,11 +922,7 @@ export const PortalAccessGuard: React.FC<PortalAccessGuardProps> = ({
           </div>
 
           <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-            {lang === 'kn' ? (
-              requiredRole === 'customer' ? 'ಗ್ರಾಹಕರ ಗ್ಯಾಸ್ ಬುಕಿಂಗ್ ಪ್ರವೇಶ' : portalTitleKn
-            ) : (
-              requiredRole === 'customer' ? 'Commercial Customer Gateway' : portalTitleEn
-            )}
+            {lang === 'kn' ? portalTitleKn : portalTitleEn}
           </h1>
 
           <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">

@@ -93,6 +93,9 @@ export async function testFirestoreConnection(): Promise<boolean> {
 // Auto-run connection check on module import
 testFirestoreConnection();
 
+const clampStr = (val: string | undefined, max: number): string =>
+  typeof val === 'string' ? val.trim().slice(0, max) : '';
+
 /**
  * Persist Rate Inquiry to Firestore
  */
@@ -107,10 +110,22 @@ export async function saveInquiryToFirestore(inquiry: {
   status: 'new' | 'contacted' | 'closed';
   createdAt: string;
 }) {
-  const path = `inquiries/${inquiry.id}`;
+  const safeId = clampStr(inquiry.id, 128).replace(/[^a-zA-Z0-9_-]/g, '-');
+  const path = `inquiries/${safeId}`;
+  const payload = {
+    id: safeId,
+    ...(inquiry.clientName ? { clientName: clampStr(inquiry.clientName, 120) } : {}),
+    ...(inquiry.phone ? { phone: clampStr(inquiry.phone, 20) } : {}),
+    brand: clampStr(inquiry.brand, 100) || 'Go Gas',
+    quantity: Math.min(1000, Math.max(1, Number(inquiry.quantity) || 1)),
+    location: clampStr(inquiry.location, 120) || 'Nelamangala',
+    ...(inquiry.notes ? { notes: clampStr(inquiry.notes, 500) } : {}),
+    status: inquiry.status,
+    createdAt: clampStr(inquiry.createdAt, 64) || new Date().toISOString()
+  };
   try {
-    await setDoc(doc(db, 'inquiries', inquiry.id), inquiry);
-    console.log('[Firebase] Inquiry saved to Firestore:', inquiry.id);
+    await setDoc(doc(db, 'inquiries', safeId), payload);
+    console.log('[Firebase] Inquiry saved to Firestore:', safeId);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }
@@ -138,10 +153,32 @@ export async function saveOrderToFirestore(order: {
   notes?: string;
   createdAt: string;
 }) {
-  const path = `orders/${order.id}`;
+  const safeId = clampStr(order.id, 128).replace(/[^a-zA-Z0-9_-]/g, '-');
+  const path = `orders/${safeId}`;
+  const payload = {
+    id: safeId,
+    orderNumber: clampStr(order.orderNumber, 64) || safeId,
+    ...(order.customerId ? { customerId: clampStr(order.customerId, 128) } : {}),
+    ...(order.businessName ? { businessName: clampStr(order.businessName, 150) } : {}),
+    ...(order.contactPerson ? { contactPerson: clampStr(order.contactPerson, 120) } : {}),
+    ...(order.phone ? { phone: clampStr(order.phone, 20) } : {}),
+    brand: clampStr(order.brand, 100) || 'Go Gas',
+    ...(order.cylinderType ? { cylinderType: clampStr(order.cylinderType, 100) } : {}),
+    quantity: Math.min(500, Math.max(1, Number(order.quantity) || 1)),
+    deliveryArea: clampStr(order.deliveryArea, 150) || 'Nelamangala',
+    ...(order.pincode ? { pincode: clampStr(order.pincode, 10) } : {}),
+    status: order.status,
+    ...(order.totalAmount !== undefined ? { totalAmount: Math.min(10000000, Math.max(0, Number(order.totalAmount) || 0)) } : {}),
+    ...(order.paymentStatus ? { paymentStatus: order.paymentStatus } : {}),
+    ...(order.emptyCylindersReturned !== undefined
+      ? { emptyCylindersReturned: Math.min(500, Math.max(0, Number(order.emptyCylindersReturned) || 0)) }
+      : {}),
+    ...(order.notes ? { notes: clampStr(order.notes, 500) } : {}),
+    createdAt: clampStr(order.createdAt, 64) || new Date().toISOString()
+  };
   try {
-    await setDoc(doc(db, 'orders', order.id), order);
-    console.log('[Firebase] Order saved to Firestore:', order.id);
+    await setDoc(doc(db, 'orders', safeId), payload);
+    console.log('[Firebase] Order saved to Firestore:', safeId);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }
@@ -160,10 +197,21 @@ export async function saveApplicantToFirestore(applicant: {
   status: 'pending' | 'reviewed' | 'approved';
   appliedAt: string;
 }) {
-  const path = `applicants/${applicant.id}`;
+  const safeId = clampStr(applicant.id, 128).replace(/[^a-zA-Z0-9_-]/g, '-');
+  const path = `applicants/${safeId}`;
+  const payload = {
+    id: safeId,
+    name: clampStr(applicant.name, 120),
+    phone: clampStr(applicant.phone, 20),
+    area: clampStr(applicant.area, 120),
+    workType: applicant.workType,
+    ...(applicant.vehicleType ? { vehicleType: clampStr(applicant.vehicleType, 80) } : {}),
+    status: applicant.status,
+    appliedAt: clampStr(applicant.appliedAt, 64) || new Date().toISOString()
+  };
   try {
-    await setDoc(doc(db, 'applicants', applicant.id), applicant);
-    console.log('[Firebase] Applicant saved to Firestore:', applicant.id);
+    await setDoc(doc(db, 'applicants', safeId), payload);
+    console.log('[Firebase] Applicant saved to Firestore:', safeId);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }
@@ -183,10 +231,22 @@ export async function saveUserProfileToFirestore(profile: {
   role?: 'customer' | 'distributor' | 'admin';
   createdAt: string;
 }) {
-  const path = `users/${profile.uid}`;
+  const safeUid = clampStr(profile.uid, 128).replace(/[^a-zA-Z0-9_-]/g, '-');
+  const path = `users/${safeUid}`;
+  const payload = {
+    uid: safeUid,
+    ...(profile.displayName ? { displayName: clampStr(profile.displayName, 150) } : {}),
+    email: clampStr(profile.email, 150),
+    ...(profile.photoURL ? { photoURL: clampStr(profile.photoURL, 500) } : {}),
+    ...(profile.businessName ? { businessName: clampStr(profile.businessName, 150) } : {}),
+    ...(profile.phone ? { phone: clampStr(profile.phone, 20) } : {}),
+    ...(profile.area ? { area: clampStr(profile.area, 150) } : {}),
+    ...(profile.role ? { role: profile.role } : {}),
+    createdAt: clampStr(profile.createdAt, 64) || new Date().toISOString()
+  };
   try {
-    await setDoc(doc(db, 'users', profile.uid), profile, { merge: true });
-    console.log('[Firebase] User profile synced to Firestore:', profile.uid);
+    await setDoc(doc(db, 'users', safeUid), payload, { merge: true });
+    console.log('[Firebase] User profile synced to Firestore:', safeUid);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }

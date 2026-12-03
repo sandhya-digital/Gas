@@ -27,6 +27,7 @@ import {
   cancelCylinderBooking
 } from '../lib/firebase';
 import { BUSINESS_INFO } from '../data/content';
+import { formatSafeDate, formatSafeDateTime } from '../utils/date';
 
 interface FirebaseCylinderBookingAppProps {
   lang: Language;
@@ -231,7 +232,7 @@ export const FirebaseCylinderBookingApp: React.FC<FirebaseCylinderBookingAppProp
       await saveOrderToFirestore(orderPayload);
 
       // Trigger non-blocking server email alert for owner
-      fetch('/api/orders/notify', {
+      fetch(`${import.meta.env.BASE_URL}api/orders/notify`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(orderPayload)
@@ -880,7 +881,7 @@ export const FirebaseCylinderBookingApp: React.FC<FirebaseCylinderBookingAppProp
                     {trackedOrder.createdAt && (
                       <span className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        {new Date(trackedOrder.createdAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                        {formatSafeDateTime(trackedOrder.createdAt)}
                       </span>
                     )}
                   </div>
@@ -1028,7 +1029,7 @@ export const FirebaseCylinderBookingApp: React.FC<FirebaseCylinderBookingAppProp
                 <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
                   <span className="text-[11px] text-slate-400 flex items-center gap-1">
                     <Clock className="w-3 h-3" />
-                    {order.createdAt ? new Date(order.createdAt).toLocaleDateString('en-IN') : 'Recent'}
+                    {formatSafeDate(order.createdAt)}
                   </span>
 
                   <div className="flex items-center gap-1.5">
